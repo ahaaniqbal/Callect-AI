@@ -7,22 +7,18 @@ import { useOrg } from '@/lib/org'
 
 import {
   LayoutDashboard, Users, PhoneCall, BarChart3,
-  HeadphonesIcon, Bot, X, ChevronRight, Settings,
+  HeadphonesIcon, X, Settings,
   ShieldCheck, FileSearch, Megaphone, IndianRupee,
-  Sparkles, FileText, Activity, Building2,
+  FileText, Activity, Bot,
 } from 'lucide-react'
 
 type NavItem = {
   href: string
   label: string
   icon: typeof LayoutDashboard
-  roles?: Role[]   // omit = all
+  roles?: Role[]
 }
-
-type NavGroup = {
-  label: string
-  items: NavItem[]
-}
+type NavGroup = { label: string; items: NavItem[] }
 
 const GROUPS: NavGroup[] = [
   {
@@ -36,9 +32,9 @@ const GROUPS: NavGroup[] = [
   {
     label: 'Recovery',
     items: [
-      { href: '/agents',     label: 'AI Agents',  icon: Bot, roles: ['admin', 'manager', 'agent'] },
-      { href: '/campaigns',  label: 'Campaigns',  icon: Megaphone, roles: ['admin', 'manager'] },
-      { href: '/payments',   label: 'Payments',   icon: IndianRupee, roles: ['admin', 'manager', 'agent'] },
+      { href: '/agents',     label: 'AI Agents', icon: Bot, roles: ['admin', 'manager', 'agent'] },
+      { href: '/campaigns',  label: 'Campaigns', icon: Megaphone, roles: ['admin', 'manager'] },
+      { href: '/payments',   label: 'Payments',  icon: IndianRupee, roles: ['admin', 'manager', 'agent'] },
     ],
   },
   {
@@ -78,70 +74,65 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
 
   return (
     <>
-      {/* Mobile overlay */}
       {open && (
         <div className="fixed inset-0 bg-black/40 z-20 lg:hidden" onClick={onClose} />
       )}
 
       <aside className={cn(
-        'fixed left-0 top-0 h-full w-64 z-30 flex flex-col',
-        'bg-white dark:bg-gray-950 border-r border-slate-100 dark:border-slate-800',
-        'transition-transform duration-300',
+        'fixed left-0 top-0 h-full w-60 z-30 flex flex-col',
+        'bg-background border-r border-border',
+        'transition-transform duration-200',
         open ? 'translate-x-0' : '-translate-x-full'
       )}>
-        {/* Logo */}
-        <div className="flex items-center justify-between px-5 py-5 border-b border-slate-100 dark:border-slate-800">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-brand-500 flex items-center justify-center shadow-sm">
-              <Bot size={16} className="text-white" />
+        {/* Brand */}
+        <div className="flex items-center justify-between px-5 h-14 border-b border-border">
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 rounded-md bg-foreground flex items-center justify-center">
+              <span className="text-background text-[10px] font-bold tracking-tight">LR</span>
             </div>
-            <div>
-              <p className="font-display font-bold text-sm text-slate-900 dark:text-white leading-none">LoanRecovery</p>
-              <p className="text-[10px] text-slate-400 dark:text-slate-500 font-mono mt-0.5">AI Recovery v2.0</p>
-            </div>
+            <p className="font-medium text-sm text-foreground tracking-tight">LoanRecovery</p>
           </div>
-          <button onClick={onClose} className="lg:hidden p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
-            <X size={16} className="text-slate-400" />
+          <button onClick={onClose} className="lg:hidden p-1 rounded-md hover:bg-accent text-muted-foreground">
+            <X size={14} />
           </button>
         </div>
 
         {/* Org chip */}
         {currentOrg && (
-          <div className="px-3 pt-3">
-            <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800">
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center">
-                <Building2 size={13} className="text-white" />
+          <div className="px-3 pt-3 pb-1">
+            <div className="flex items-center gap-2 px-2.5 py-2 rounded-md border border-border bg-background">
+              <div className="w-6 h-6 rounded-sm bg-secondary flex items-center justify-center text-[11px] font-semibold text-secondary-foreground">
+                {currentOrg.name[0]}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold text-slate-800 dark:text-white truncate">{currentOrg.name}</p>
-                <p className="text-[10px] uppercase tracking-wider text-slate-400 font-medium">{currentOrg.plan} plan</p>
+                <p className="text-xs font-medium text-foreground truncate">{currentOrg.name}</p>
+                <p className="text-[10px] text-muted-foreground uppercase tracking-wider">{currentOrg.plan}</p>
               </div>
             </div>
           </div>
         )}
 
         {/* Nav */}
-        <nav className="flex-1 px-3 py-4 overflow-y-auto">
+        <nav className="flex-1 px-3 py-3 overflow-y-auto">
           {visibleGroups.map(group => (
             <div key={group.label} className="mb-5">
-              <p className="section-label px-3 mb-2">{group.label}</p>
-              <div className="space-y-0.5">
+              <p className="section-label px-2 mb-1.5">{group.label}</p>
+              <div className="space-y-px">
                 {group.items.map(({ href, label, icon: Icon }) => {
                   const active = path === href || (href !== '/' && path.startsWith(href))
                   return (
                     <Link
                       key={href}
                       href={href}
-                      onClick={() => { if (window.innerWidth < 1024) onClose() }}
+                      onClick={() => { if (typeof window !== 'undefined' && window.innerWidth < 1024) onClose() }}
                       className={cn(
-                        'flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-all duration-150 group',
+                        'flex items-center gap-2.5 px-2 py-1.5 rounded-md text-sm transition-colors',
                         active
-                          ? 'bg-brand-50 dark:bg-brand-950/40 text-brand-600 dark:text-brand-400'
-                          : 'text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-white'
+                          ? 'bg-accent text-accent-foreground font-medium'
+                          : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground'
                       )}>
-                      <Icon size={16} className={active ? 'text-brand-500' : 'text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-300'} />
+                      <Icon size={14} strokeWidth={1.75} />
                       <span className="flex-1">{label}</span>
-                      {active && <ChevronRight size={13} className="text-brand-400" />}
                     </Link>
                   )
                 })}
@@ -151,19 +142,10 @@ export default function Sidebar({ open, onClose }: { open: boolean; onClose: () 
         </nav>
 
         {/* Footer */}
-        <div className="px-5 py-4 border-t border-slate-100 dark:border-slate-800">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-white">
-              <Sparkles size={13} />
-            </div>
-            <div>
-              <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">All systems operational</p>
-              <div className="flex items-center gap-1.5 mt-0.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse-dot" />
-                <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">AI agents online</p>
-              </div>
-            </div>
-          </div>
+        <div className="px-5 py-3 border-t border-border">
+          <p className="text-[10px] text-muted-foreground tracking-wide">
+            v2.0 · {new Date().getFullYear()}
+          </p>
         </div>
       </aside>
     </>

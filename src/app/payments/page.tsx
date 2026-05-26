@@ -1,53 +1,46 @@
 'use client'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { IndianRupee, MessageCircle, Kanban, Wallet, ChevronRight } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { IndianRupee, MessageCircle, Kanban, Wallet, ArrowUpRight } from 'lucide-react'
 
 const TABS = [
-  { href: '/payments/links', label: 'Payment Links', icon: IndianRupee, desc: 'Generate Razorpay links & copy URLs' },
-  { href: '/payments/whatsapp', label: 'WhatsApp', icon: MessageCircle, desc: 'Template builder + send via wa.me' },
-  { href: '/payments/promises', label: 'Promises', icon: Kanban, desc: 'Kanban tracker of promise-to-pay' },
+  { href: '/payments/links',          label: 'Payment links',  icon: IndianRupee, desc: 'Generate Razorpay links and copy URLs' },
+  { href: '/payments/whatsapp',       label: 'WhatsApp',       icon: MessageCircle, desc: 'Template builder and send via wa.me' },
+  { href: '/payments/promises',       label: 'Promises',       icon: Kanban, desc: 'Kanban tracker of promise-to-pay' },
   { href: '/payments/reconciliation', label: 'Reconciliation', icon: Wallet, desc: 'Auto-match bank receipts to promises' },
 ]
 
 export default function PaymentsHubPage() {
   return (
-    <div className="max-w-6xl mx-auto space-y-6">
+    <div className="max-w-6xl mx-auto space-y-8">
       <div>
-        <h1 className="page-title flex items-center gap-2">
-          <IndianRupee size={24} className="text-emerald-500" />
-          Payment recovery
+        <span className="eyebrow">Payments</span>
+        <h1 className="page-title mt-2">
+          The full recovery loop.
         </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          The full lifecycle: get a promise → send a link → confirm payment → reconcile to your bank account.
+        <p className="text-sm text-muted-foreground mt-3 max-w-lg leading-relaxed">
+          Get a promise → send a link → confirm payment → reconcile to your bank account. End to end in under five minutes.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {TABS.map(t => (
           <Link
             key={t.href}
             href={t.href}
-            className="card p-6 hover:border-brand-200 dark:hover:border-brand-800 transition-all group"
+            className="card p-5 hover:bg-accent/30 transition-colors group flex items-start gap-4"
           >
-            <div className="flex items-start justify-between mb-3">
-              <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center">
-                <t.icon size={20} className="text-emerald-500" />
-              </div>
-              <ChevronRight size={16} className="text-slate-400 group-hover:text-brand-500 transition-colors" />
+            <div className="w-9 h-9 rounded-md bg-secondary text-secondary-foreground flex items-center justify-center shrink-0">
+              <t.icon size={16} strokeWidth={1.75} />
             </div>
-            <p className="font-display font-bold text-base text-slate-900 dark:text-white">{t.label}</p>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{t.desc}</p>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center justify-between">
+                <p className="font-medium text-sm text-foreground">{t.label}</p>
+                <ArrowUpRight size={14} className="text-muted-foreground group-hover:text-foreground transition-colors" />
+              </div>
+              <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{t.desc}</p>
+            </div>
           </Link>
         ))}
-      </div>
-
-      <div className="card p-6 bg-gradient-to-br from-emerald-50 to-brand-50 dark:from-emerald-950/40 dark:to-brand-950/40 border-emerald-200 dark:border-emerald-900">
-        <p className="text-xs uppercase tracking-widest font-semibold text-emerald-700 dark:text-emerald-300">Pro tip</p>
-        <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mt-2">
-          The flow that converts: AI agent secures the promise on a call → instantly generate a Razorpay link → send via WhatsApp template → track on the promises kanban → auto-reconcile when the bank receipt comes in. End to end in under 5 minutes.
-        </p>
       </div>
     </div>
   )

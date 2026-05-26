@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Bot, ArrowRight, CheckCircle2 } from 'lucide-react'
+import { ArrowRight, Check } from 'lucide-react'
 import { useAuth } from '@/lib/auth'
 import { useToast } from '@/lib/toast'
 
@@ -24,7 +24,7 @@ export default function SignupPage() {
     setSubmitting(true)
     try {
       await signup({ name, email, orgName })
-      showToast('Account created!', 'success', `Let's set up ${orgName}…`)
+      showToast('Account created', 'success')
       router.replace('/onboarding')
     } catch (err) {
       showError(err)
@@ -34,91 +34,78 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen flex bg-[var(--bg)]">
-      <div className="w-full lg:w-1/2 flex items-center justify-center px-6 py-10">
-        <div className="w-full max-w-sm">
-          <div className="flex items-center gap-2.5 mb-10">
-            <div className="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center shadow-sm">
-              <Bot size={18} className="text-white" />
-            </div>
-            <div>
-              <p className="font-display font-bold text-base text-slate-900 dark:text-white leading-none">LoanRecovery</p>
-              <p className="text-[10px] text-slate-400 font-mono mt-0.5">AI Recovery Platform</p>
-            </div>
+    <div className="min-h-screen flex bg-background">
+      <div className="w-full lg:w-[42%] flex items-center justify-center px-6 py-10 relative">
+        <Link href="/" className="absolute top-6 left-6 flex items-center gap-2">
+          <div className="w-6 h-6 rounded-md bg-foreground flex items-center justify-center">
+            <span className="text-background text-[10px] font-bold">LR</span>
           </div>
+          <span className="text-sm font-medium text-foreground tracking-tight">LoanRecovery</span>
+        </Link>
 
-          <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white mb-2">Start recovering</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mb-8">Create your organization. We&apos;ll set everything up in 5 quick steps.</p>
+        <div className="w-full max-w-[360px]">
+          <h1 className="font-display text-[44px] leading-[1.05] tracking-tight text-foreground">
+            Create<br/>your workspace
+          </h1>
+          <p className="text-sm text-muted-foreground mt-3">
+            Five quick steps after this and you&apos;ll be calling borrowers in minutes.
+          </p>
 
-          <form onSubmit={submit} className="space-y-4">
-            <div>
-              <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2 block">Your name</label>
-              <input
-                required
-                className="input"
-                placeholder="Faiz Aslam"
-                value={name}
-                onChange={e => setName(e.target.value)}
-              />
+          <form onSubmit={submit} className="space-y-4 mt-8">
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-foreground">Your name</label>
+              <input required className="input" placeholder="Faiz Aslam" value={name} onChange={e => setName(e.target.value)} />
             </div>
-            <div>
-              <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2 block">Work email</label>
-              <input
-                required
-                type="email"
-                className="input"
-                placeholder="you@bank.com"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-              />
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-foreground">Work email</label>
+              <input required type="email" className="input" placeholder="you@bank.com" value={email} onChange={e => setEmail(e.target.value)} />
             </div>
-            <div>
-              <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2 block">Bank / NBFC name</label>
-              <input
-                required
-                className="input"
-                placeholder="Acme Finance Ltd"
-                value={orgName}
-                onChange={e => setOrgName(e.target.value)}
-              />
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-foreground">Bank / NBFC</label>
+              <input required className="input" placeholder="Acme Finance Ltd" value={orgName} onChange={e => setOrgName(e.target.value)} />
             </div>
 
-            <button type="submit" disabled={submitting || !name || !email || !orgName} className="btn-primary w-full justify-center disabled:opacity-50">
-              {submitting ? 'Creating…' : 'Create account'}
-              <ArrowRight size={15} />
+            <button type="submit" disabled={submitting || !name || !email || !orgName} className="btn-primary w-full h-10">
+              {submitting ? 'Creating…' : <>Continue <ArrowRight size={14} /></>}
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-8 text-xs text-muted-foreground">
             Already have an account?{' '}
-            <Link href="/login" className="text-brand-500 hover:text-brand-600 font-medium">Sign in</Link>
+            <Link href="/login" className="font-medium text-foreground hover:underline">Sign in →</Link>
           </p>
         </div>
       </div>
 
-      <div className="hidden lg:flex w-1/2 bg-gradient-to-br from-slate-900 via-brand-900 to-slate-950 text-white p-12 flex-col justify-center relative overflow-hidden">
-        <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_20%_50%,rgba(54,170,246,0.4),transparent_50%),radial-gradient(circle_at_80%_30%,rgba(12,143,231,0.3),transparent_50%)]" />
-        <div className="relative max-w-md">
-          <p className="text-xs uppercase tracking-widest font-semibold text-brand-300">Why teams switch</p>
-          <h2 className="font-display text-3xl font-bold mt-3 leading-tight">From manual calls to AI-led recovery in under a day.</h2>
+      <div className="hidden lg:flex w-[58%] border-l border-border bg-background flex-col justify-between p-12 relative">
+        <span className="eyebrow">Why teams switch</span>
 
-          <ul className="mt-8 space-y-4">
+        <div className="max-w-md">
+          <h2 className="font-display text-[56px] leading-[1] tracking-tightest text-foreground">
+            From <em className="not-italic text-muted-foreground">manual</em> to AI-led recovery in under a day.
+          </h2>
+
+          <ul className="mt-10 space-y-5">
             {[
-              { title: '3x more contact attempts', desc: 'AI calls every borrower in their preferred language at the right time.' },
-              { title: '40% higher promise-to-pay rate', desc: 'Sentiment-aware scripts adapt mid-call, securing more commitments.' },
-              { title: 'Zero RBI violations', desc: 'Built-in DNC, calling-hour, and call-cap enforcement on every outbound.' },
-              { title: 'Full audit trail', desc: 'Every action timestamped, every transcript stored, every escalation logged.' },
-            ].map(item => (
-              <li key={item.title} className="flex gap-3">
-                <CheckCircle2 size={18} className="text-brand-300 shrink-0 mt-0.5" />
+              ['3× more contact attempts', 'AI calls every borrower in their preferred language at the right time of day.'],
+              ['40% higher promise rate', 'Sentiment-aware scripts adapt mid-call to secure more commitments.'],
+              ['Zero RBI violations', 'Built-in DNC, calling-hour, and call-cap enforcement on every outbound.'],
+              ['Complete audit trail', 'Every action timestamped, every transcript stored, every escalation logged.'],
+            ].map(([title, desc]) => (
+              <li key={title} className="flex gap-3">
+                <Check size={14} className="text-foreground shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-sm">{item.title}</p>
-                  <p className="text-xs opacity-70 mt-0.5">{item.desc}</p>
+                  <p className="text-sm font-medium text-foreground">{title}</p>
+                  <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed max-w-sm">{desc}</p>
                 </div>
               </li>
             ))}
           </ul>
         </div>
+
+        <p className="text-[11px] text-muted-foreground">
+          Trusted by collections teams at NBFCs and retail banks across India.
+        </p>
       </div>
     </div>
   )

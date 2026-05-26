@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { Bot, ArrowRight, ShieldCheck, Sparkles, Languages, IndianRupee } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useAuth, DEMO_USERS } from '@/lib/auth'
 import { useToast } from '@/lib/toast'
 
@@ -23,7 +23,7 @@ export default function LoginPage() {
     setSubmitting(true)
     try {
       await login(email, password)
-      showToast('Welcome back!', 'success', 'Loading your dashboard…')
+      showToast('Welcome back', 'success')
       router.replace('/')
     } catch (err) {
       showError(err)
@@ -32,32 +32,28 @@ export default function LoginPage() {
     }
   }
 
-  const quickLogin = (email: string) => {
-    setEmail(email)
-    setPassword('demo')
-  }
-
   return (
-    <div className="min-h-screen flex bg-[var(--bg)]">
-      {/* Left: form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center px-6 py-10">
-        <div className="w-full max-w-sm">
-          <div className="flex items-center gap-2.5 mb-10">
-            <div className="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center shadow-sm">
-              <Bot size={18} className="text-white" />
-            </div>
-            <div>
-              <p className="font-display font-bold text-base text-slate-900 dark:text-white leading-none">LoanRecovery</p>
-              <p className="text-[10px] text-slate-400 font-mono mt-0.5">AI Recovery Platform</p>
-            </div>
+    <div className="min-h-screen flex bg-background">
+      {/* Form pane */}
+      <div className="w-full lg:w-[42%] flex items-center justify-center px-6 py-10 relative">
+        <Link href="/" className="absolute top-6 left-6 flex items-center gap-2">
+          <div className="w-6 h-6 rounded-md bg-foreground flex items-center justify-center">
+            <span className="text-background text-[10px] font-bold">LR</span>
           </div>
+          <span className="text-sm font-medium text-foreground tracking-tight">LoanRecovery</span>
+        </Link>
 
-          <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white mb-2">Welcome back</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mb-8">Sign in to your bank&apos;s recovery dashboard.</p>
+        <div className="w-full max-w-[360px]">
+          <h1 className="font-display text-[44px] leading-[1.05] tracking-tight text-foreground">
+            Sign in
+          </h1>
+          <p className="text-sm text-muted-foreground mt-2">
+            Enter your credentials to access your dashboard.
+          </p>
 
-          <form onSubmit={submit} className="space-y-4">
-            <div>
-              <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2 block">Email</label>
+          <form onSubmit={submit} className="space-y-4 mt-8">
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-foreground">Email</label>
               <input
                 type="email"
                 required
@@ -67,75 +63,78 @@ export default function LoginPage() {
                 onChange={e => setEmail(e.target.value)}
               />
             </div>
-            <div>
-              <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2 block">Password</label>
+            <div className="space-y-1.5">
+              <div className="flex justify-between items-center">
+                <label className="text-xs font-medium text-foreground">Password</label>
+                <button type="button" className="text-xs text-muted-foreground hover:text-foreground">Forgot?</button>
+              </div>
               <input
                 type="password"
                 required
                 className="input"
-                placeholder="••••••"
                 value={password}
                 onChange={e => setPassword(e.target.value)}
               />
             </div>
 
-            <button type="submit" disabled={submitting} className="btn-primary w-full justify-center disabled:opacity-50">
-              {submitting ? 'Signing in…' : 'Sign in'}
-              <ArrowRight size={15} />
+            <button type="submit" disabled={submitting} className="btn-primary w-full h-10">
+              {submitting ? 'Signing in…' : <>Sign in <ArrowRight size={14} /></>}
             </button>
           </form>
 
-          <div className="mt-6 p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-            <p className="text-[11px] uppercase tracking-wide font-semibold text-slate-400 mb-2">Demo accounts (password: demo)</p>
-            <div className="space-y-1">
+          {/* Demo accounts */}
+          <div className="mt-8 pt-6 border-t border-border">
+            <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground mb-3">Demo accounts · password: demo</p>
+            <div className="space-y-px">
               {DEMO_USERS.map(u => (
                 <button
                   key={u.email}
                   type="button"
-                  onClick={() => quickLogin(u.email)}
-                  className="w-full text-left px-2 py-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-800 text-xs transition-colors flex justify-between items-center"
+                  onClick={() => { setEmail(u.email); setPassword('demo') }}
+                  className="w-full flex items-center justify-between px-2 py-1.5 rounded-md hover:bg-accent text-left transition-colors"
                 >
-                  <span className="text-slate-700 dark:text-slate-300 font-mono">{u.email}</span>
-                  <span className="text-[10px] text-brand-500 font-semibold uppercase">{u.role}</span>
+                  <span className="text-xs font-mono text-foreground">{u.email}</span>
+                  <span className="text-[10px] uppercase tracking-wider text-muted-foreground">{u.role}</span>
                 </button>
               ))}
             </div>
           </div>
 
-          <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-8 text-xs text-muted-foreground">
             New to LoanRecovery?{' '}
-            <Link href="/signup" className="text-brand-500 hover:text-brand-600 font-medium">Create an account</Link>
+            <Link href="/signup" className="font-medium text-foreground hover:underline">Create an account →</Link>
           </p>
         </div>
       </div>
 
-      {/* Right: marketing */}
-      <div className="hidden lg:flex w-1/2 bg-gradient-to-br from-brand-500 via-brand-600 to-brand-800 text-white p-12 flex-col justify-between relative overflow-hidden">
-        <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.4),transparent_50%),radial-gradient(circle_at_70%_80%,rgba(255,255,255,0.3),transparent_50%)]" />
+      {/* Editorial pane */}
+      <div className="hidden lg:flex w-[58%] border-l border-border bg-background relative flex-col justify-between p-12">
+        <div className="flex items-center gap-2">
+          <span className="eyebrow">Loan Recovery</span>
+          <span className="w-1 h-1 rounded-full bg-muted-foreground/40" />
+          <span className="eyebrow">Built for Indian NBFCs</span>
+        </div>
 
-        <div className="relative">
-          <p className="text-xs uppercase tracking-widest font-semibold opacity-70">AI-powered loan recovery</p>
-          <h2 className="font-display text-4xl font-bold mt-3 leading-tight">
-            Recover more.<br />
-            Comply by default.<br />
-            <span className="text-brand-200">Calls in 9 languages.</span>
+        <div className="max-w-xl">
+          <h2 className="font-display text-[80px] leading-[0.95] tracking-tightest text-foreground">
+            Recover<br/>
+            <em className="not-italic text-muted-foreground">with</em><br/>
+            empathy.
           </h2>
-          <p className="mt-4 text-sm opacity-80 max-w-md">
-            Trusted by collections teams at NBFCs and retail banks across India to automate outbound recovery while staying RBI-compliant.
+          <p className="text-base text-muted-foreground mt-8 max-w-md leading-relaxed">
+            AI voice agents that speak nine Indian languages, RBI compliance baked into every call, and a complete payment recovery loop — from promise to reconciliation.
           </p>
         </div>
 
-        <div className="relative grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-3 gap-8 max-w-2xl">
           {[
-            { icon: Languages, label: '9 Indian languages', sub: 'Hindi, Tamil, Telugu, Bengali, Marathi & more' },
-            { icon: ShieldCheck, label: 'RBI compliant', sub: 'DNC checks, calling hours, audit trail' },
-            { icon: IndianRupee, label: 'Payment automation', sub: 'Razorpay links, WhatsApp follow-ups' },
-            { icon: Sparkles, label: 'Ops intelligence', sub: 'Campaigns, A/B testing, cohort analytics' },
-          ].map(({ icon: Icon, label, sub }) => (
-            <div key={label} className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/20">
-              <Icon size={20} className="opacity-90" />
-              <p className="font-semibold text-sm mt-2">{label}</p>
-              <p className="text-[11px] opacity-70 mt-0.5 leading-snug">{sub}</p>
+            ['9 Indian languages', 'Hindi, Tamil, Telugu, Bengali, Marathi & more'],
+            ['RBI compliant', 'DNC, hours, audit, prohibited phrases'],
+            ['Payment recovery', 'Links, WhatsApp, kanban, reconciliation'],
+          ].map(([title, sub]) => (
+            <div key={title}>
+              <p className="text-xs font-medium text-foreground">{title}</p>
+              <p className="text-[11px] text-muted-foreground mt-1 leading-relaxed">{sub}</p>
             </div>
           ))}
         </div>

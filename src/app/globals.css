@@ -1,87 +1,231 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  /* shadcn/ui design tokens — neutral palette */
   :root {
-    --bg:        #f8fafc;
-    --bg-card:   #ffffff;
-    --bg-muted:  #f1f5f9;
-    --border:    #e2e8f0;
-    --text:      #0f172a;
-    --text-muted:#64748b;
-    --brand:     #0c8fe7;
-    --brand-light:#e0effe;
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+
+    --destructive: 0 72.2% 50.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --success: 142.1 76.2% 36.3%;
+    --warning: 32.1 94.6% 43.7%;
+
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+
+    --radius: 0.5rem;
+
+    /* Legacy aliases used by existing components (--bg, --text, etc.) */
+    --bg:         hsl(var(--background));
+    --bg-card:    hsl(var(--card));
+    --bg-muted:   hsl(var(--muted));
+    --text:       hsl(var(--foreground));
+    --text-muted: hsl(var(--muted-foreground));
+    --brand:      hsl(var(--primary));
   }
 
   .dark {
-    --bg:        #0b1120;
-    --bg-card:   #111827;
-    --bg-muted:  #1e293b;
-    --border:    #1e293b;
-    --text:      #f1f5f9;
-    --text-muted:#94a3b8;
-    --brand:     #36aaf6;
-    --brand-light:#0f2a40;
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --success: 142.1 70.6% 45.3%;
+    --warning: 32.1 94.6% 53.7%;
+
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
   }
 
-  * { @apply border-slate-200 dark:border-slate-800; }
-  body {
-    background-color: var(--bg);
-    color: var(--text);
-    font-family: 'DM Sans', sans-serif;
+  * { @apply border-border; }
+
+  html, body {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
+
+  ::selection { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
 }
 
 @layer components {
-  .card {
-    @apply bg-white dark:bg-gray-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-card transition-shadow duration-200;
-  }
-  .card:hover { @apply shadow-card-hover; }
+  /* ── shadcn-style component primitives ─────────────────────── */
 
+  /* Card */
+  .card {
+    @apply rounded-lg border bg-card text-card-foreground transition-colors;
+  }
+
+  /* Buttons — neutral primary, restrained variants */
   .btn-primary {
-    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-medium transition-all duration-150 shadow-sm hover:shadow-md active:scale-95;
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 h-9 rounded-md
+           bg-primary text-primary-foreground
+           hover:bg-primary/90
+           text-sm font-medium leading-none
+           ring-offset-background
+           transition-colors duration-150
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+           disabled:pointer-events-none disabled:opacity-50;
   }
   .btn-secondary {
-    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-sm font-medium transition-all duration-150 active:scale-95;
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 h-9 rounded-md
+           bg-secondary text-secondary-foreground
+           hover:bg-secondary/80
+           text-sm font-medium leading-none
+           ring-offset-background
+           transition-colors duration-150
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+           disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 h-9 rounded-md
+           border border-input bg-background
+           hover:bg-accent hover:text-accent-foreground
+           text-sm font-medium leading-none
+           ring-offset-background
+           transition-colors duration-150
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+           disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 px-3 py-2 h-9 rounded-md
+           text-foreground/80
+           hover:bg-accent hover:text-accent-foreground
+           text-sm font-medium leading-none
+           transition-colors duration-150
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+           disabled:pointer-events-none disabled:opacity-50;
   }
   .btn-danger {
-    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/60 text-rose-600 dark:text-rose-400 text-sm font-medium transition-all duration-150 active:scale-95;
+    @apply inline-flex items-center justify-center gap-1.5 px-4 py-2 h-9 rounded-md
+           bg-background border border-input
+           text-destructive
+           hover:bg-destructive/10 hover:border-destructive/40
+           text-sm font-medium leading-none
+           ring-offset-background
+           transition-colors duration-150
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-2
+           disabled:pointer-events-none disabled:opacity-50;
   }
 
+  /* Badges */
   .badge {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md
+           text-[11px] font-medium
+           border border-transparent
+           bg-secondary text-secondary-foreground
+           transition-colors;
+  }
+  .badge-outline {
+    @apply bg-transparent text-foreground border-border;
+  }
+  .badge-success {
+    @apply bg-emerald-50 text-emerald-700 border-emerald-200
+           dark:bg-emerald-950/40 dark:text-emerald-400 dark:border-emerald-900;
+  }
+  .badge-warn {
+    @apply bg-amber-50 text-amber-700 border-amber-200
+           dark:bg-amber-950/40 dark:text-amber-400 dark:border-amber-900;
+  }
+  .badge-danger {
+    @apply bg-red-50 text-red-700 border-red-200
+           dark:bg-red-950/40 dark:text-red-400 dark:border-red-900;
   }
 
+  /* Inputs */
   .input {
-    @apply w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all duration-150;
+    @apply flex h-9 w-full rounded-md
+           border border-input bg-background
+           px-3 py-2
+           text-sm text-foreground
+           placeholder:text-muted-foreground
+           ring-offset-background
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+           disabled:cursor-not-allowed disabled:opacity-50
+           transition-colors;
   }
 
+  textarea.input {
+    @apply h-auto py-2 leading-relaxed;
+  }
+
+  /* Stat card */
   .stat-card {
-    @apply card p-5 flex flex-col gap-3;
+    @apply card p-4 flex flex-col gap-1;
   }
 
+  /* Typography */
   .page-title {
-    @apply font-display text-2xl font-bold text-slate-900 dark:text-white;
+    @apply font-display text-[34px] leading-[1.05] tracking-tight text-foreground;
+  }
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground;
+  }
+  .section-label {
+    @apply text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground;
   }
 
-  .section-label {
-    @apply text-xs font-semibold uppercase tracking-widest text-slate-400 dark:text-slate-500;
+  /* Subtle separator */
+  .hr {
+    @apply h-px w-full bg-border;
   }
 }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
-.dark ::-webkit-scrollbar-thumb { background: #334155; }
+::-webkit-scrollbar-thumb { background: hsl(var(--muted-foreground) / 0.3); border-radius: 99px; }
 
 /* Animations */
-.animate-fade-in { animation: fadeIn 0.4s ease-out both; }
-.animate-slide-up { animation: slideUp 0.3s ease-out both; }
-
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fade-in  { animation: fadeIn 0.3s ease-out both; }
+.animate-slide-up { animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
