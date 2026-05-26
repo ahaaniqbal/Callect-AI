@@ -14,22 +14,22 @@ export default function StatCard({
   return (
     <div className="stat-card">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-muted-foreground">
+        <div className="flex items-center gap-2 text-text-sub-600">
           <Icon size={14} strokeWidth={1.75} />
-          <span className="text-xs font-medium">{label}</span>
+          <span className="text-[12px] font-medium">{label}</span>
         </div>
         {trend && (
           <span className={cn(
-            'inline-flex items-center text-[11px] font-medium tabular-nums',
-            trend.value >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'
+            'inline-flex items-center gap-0.5 text-[11px] font-medium tabular',
+            trend.value >= 0 ? 'text-success-darker' : 'text-error-darker'
           )}>
             {trend.value >= 0 ? '↑' : '↓'} {Math.abs(trend.value)}%
           </span>
         )}
       </div>
-      <div className="mt-2">
-        <p className="font-display text-[28px] leading-none tracking-tight text-foreground tabular-nums">{value}</p>
-        {sub && <p className="text-xs text-muted-foreground mt-2">{sub}</p>}
+      <div className="mt-1">
+        <p className="font-display text-[32px] leading-none tracking-tight text-text-strong-950 tabular">{value}</p>
+        {sub && <p className="text-[11px] text-text-soft-400 mt-2.5">{sub}</p>}
       </div>
     </div>
   )

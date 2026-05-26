@@ -63,7 +63,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       <NotificationProvider>
         <GlobalSearch />
         <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-        <div className={`flex-1 flex flex-col min-h-screen transition-all duration-200 ${sidebarOpen ? 'lg:ml-60' : 'ml-0'}`}>
+        <div className={`flex-1 flex flex-col min-h-screen transition-all duration-200 ${sidebarOpen ? 'lg:ml-[248px]' : 'ml-0'}`}>
           <Topbar
             dark={dark}
             onToggleTheme={toggleTheme}
