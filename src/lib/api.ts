@@ -1,12 +1,32 @@
 // const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 const API = process.env.NEXT_PUBLIC_API_URL || 'https://loan-recovery-api.onrender.com'
 
+function getAuthHeaders(): Record<string, string> {
+  if (typeof window === 'undefined') return {}
+  const headers: Record<string, string> = {}
+  try {
+    const raw = window.localStorage.getItem('lr_session')
+    if (raw) {
+      const sess = JSON.parse(raw)
+      if (sess?.token) headers['Authorization'] = `Bearer ${sess.token}`
+    }
+  } catch {}
+  try {
+    const orgId = window.localStorage.getItem('lr_current_org')
+    if (orgId) headers['X-Org-Id'] = orgId
+  } catch {}
+  return headers
+}
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   let res: Response
   try {
     res = await fetch(`${API}${path}`, {
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAuthHeaders(),
+        ...(options?.headers as Record<string, string> | undefined),
+      },
       ...options,
     })
   } catch {
