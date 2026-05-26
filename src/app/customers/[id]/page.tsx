@@ -1,12 +1,13 @@
 'use client'
 import { useEffect, useState } from 'react'
-import { getCustomer, getCalls, triggerCall, Customer, Call } from '@/lib/api'
+import { getCustomer, getCalls, triggerCall, updateCustomer, Customer, Call } from '@/lib/api'
 import { formatCurrency, formatDate, riskColor, outcomeColor, outcomeLabel, cn } from '@/lib/utils'
-import { Phone, ArrowLeft, AlertTriangle, CheckCircle2, X, Bot, Mic } from 'lucide-react'
+import { Phone, ArrowLeft, AlertTriangle, CheckCircle2, X, Bot, Mic, ShieldOff, IndianRupee } from 'lucide-react'
 import { getTranscript, TranscriptEntry } from '@/lib/api'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { useToast } from '@/lib/toast'
+import { logAudit } from '@/lib/audit'
 
 export default function CustomerDetailPage() {
   const { id } = useParams<{ id: string }>()
@@ -56,6 +57,7 @@ const openTranscript = async (call: Call) => {
   setCalling(true)
   try {
     await triggerCall(customer.id)
+    logAudit('call.triggered', { target: customer.id, targetLabel: customer.name, meta: { phone: customer.phone, language: customer.language_preference } })
     setToast('✅ Call initiated!')
   } catch (e) {
     showError(e)  // ← shows proper error toast globally
@@ -63,6 +65,20 @@ const openTranscript = async (call: Call) => {
   } finally {
     setCalling(false)
     setTimeout(() => setToast(''), 3000)
+  }
+}
+
+const toggleDnc = async () => {
+  if (!customer) return
+  const next = !customer.is_dnc
+  try {
+    const updated = await updateCustomer(customer.id, { is_dnc: next })
+    setCustomer(updated)
+    logAudit(next ? 'customer.dnc_added' : 'customer.dnc_removed', { target: customer.id, targetLabel: customer.name })
+    setToast(next ? '🛡️ Added to DNC list' : '✅ Removed from DNC')
+    setTimeout(() => setToast(''), 3000)
+  } catch (e) {
+    showError(e)
   }
 }
 
@@ -118,6 +134,20 @@ const openTranscript = async (call: Call) => {
             {calling ? <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <Phone size={15} />}
             {calling ? 'Calling...' : 'Trigger AI Call'}
           </button>
+          <div className="grid grid-cols-2 gap-2">
+            <Link
+              href={`/payments/links?customer=${customer.id}`}
+              className="btn-secondary justify-center"
+            >
+              <IndianRupee size={14} /> Payment link
+            </Link>
+            <button
+              onClick={toggleDnc}
+              className={cn('btn-secondary justify-center', customer.is_dnc && 'text-emerald-600')}
+            >
+              <ShieldOff size={14} /> {customer.is_dnc ? 'Remove DNC' : 'Set DNC'}
+            </button>
+          </div>
         </div>
 
         {/* Call history */}
