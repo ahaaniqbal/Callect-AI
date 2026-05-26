@@ -14,8 +14,8 @@ export default function StatCard({
   return (
     <div className="stat-card">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-text-sub-600">
-          <Icon size={14} strokeWidth={1.75} />
+        <div className="flex items-center gap-1.5 text-text-sub-600">
+          <Icon size={13} strokeWidth={1.75} />
           <span className="text-[12px] font-medium">{label}</span>
         </div>
         {trend && (
@@ -27,9 +27,9 @@ export default function StatCard({
           </span>
         )}
       </div>
-      <div className="mt-1">
-        <p className="font-display text-[32px] leading-none tracking-tight text-text-strong-950 tabular">{value}</p>
-        {sub && <p className="text-[11px] text-text-soft-400 mt-2.5">{sub}</p>}
+      <div className="mt-3">
+        <p className="stat-value">{value}</p>
+        {sub && <p className="text-[11px] text-text-soft-400 mt-2 tabular">{sub}</p>}
       </div>
     </div>
   )

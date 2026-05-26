@@ -14,10 +14,10 @@ export default function PaymentsHubPage() {
     <div className="max-w-6xl mx-auto space-y-8">
       <div>
         <span className="eyebrow !text-primary-darker">Payments</span>
-        <h1 className="page-title mt-2">
+        <h1 className="display-h1 mt-3">
           The full recovery loop.
         </h1>
-        <p className="text-[14px] text-text-sub-600 mt-4 max-w-lg leading-relaxed">
+        <p className="text-[14px] text-text-sub-600 mt-5 max-w-lg leading-relaxed">
           Get a promise → send a link → confirm payment → reconcile to your bank account. End to end in under five minutes.
         </p>
       </div>

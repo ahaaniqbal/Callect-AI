@@ -26,10 +26,10 @@ export default function AgentsPage() {
             <Sparkles size={13} />
             <span className="eyebrow !text-primary-darker">Vernacular AI agents</span>
           </div>
-          <h1 className="page-title">
+          <h1 className="display-h1">
             Pick the right voice<br/>for every borrower.
           </h1>
-          <p className="text-[14px] text-text-sub-600 mt-4 max-w-md leading-relaxed">
+          <p className="text-[14px] text-text-sub-600 mt-5 max-w-md leading-relaxed">
             Each agent speaks a distinct Indian language with a calibrated tone — empathetic, professional, or assertive — and adapts mid-call to borrower sentiment.
           </p>
         </div>
@@ -47,10 +47,17 @@ export default function AgentsPage() {
               <div className="w-10 h-10 rounded-lg bg-primary-lighter text-primary-darker flex items-center justify-center text-[15px] font-semibold font-display">
                 {a.name[0]}
               </div>
-              <span className={cn('badge text-[10px]', a.active ? 'badge-success' : '')}>
-                <span className={cn('w-1.5 h-1.5 rounded-full', a.active ? 'bg-success-base' : 'bg-text-soft-400')} />
-                {a.active ? 'Active' : 'Off'}
-              </span>
+              {a.active ? (
+                <span className="inline-flex items-center gap-1.5 text-[11px] text-text-sub-600">
+                  <span className="w-1.5 h-1.5 rounded-full bg-success-base" />
+                  Active
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 text-[11px] text-text-soft-400">
+                  <span className="w-1.5 h-1.5 rounded-full bg-text-soft-400" />
+                  Off
+                </span>
+              )}
             </div>
 
             <p className="text-[14px] font-medium text-text-strong-950">{a.name}</p>

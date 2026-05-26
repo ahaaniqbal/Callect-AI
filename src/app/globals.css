@@ -239,23 +239,52 @@
     gap: 4px;
   }
 
-  /* Typography */
+  /* ── Typography scale ──────────────────────────────────────── */
+
+  /* In-app page title — serif but compact */
   .page-title {
     font-family: 'Gambarino', Georgia, serif;
     font-weight: 400;
-    font-size: 40px;
-    line-height: 1.05;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.018em;
+    color: var(--text-strong-950);
+  }
+
+  /* Editorial display — used on agents/payments hero, onboarding moments */
+  .display-h1 {
+    font-family: 'Gambarino', Georgia, serif;
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.04;
     letter-spacing: -0.02em;
     color: var(--text-strong-950);
   }
+
+  /* Auth + marketing hero — big editorial moment */
   .hero-title {
     font-family: 'Gambarino', Georgia, serif;
     font-weight: 400;
-    font-size: 64px;
+    font-size: 56px;
     line-height: 1;
     letter-spacing: -0.025em;
     color: var(--text-strong-950);
   }
+
+  /* Section heading inside a page — clean sans */
+  .section-title {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+    color: var(--text-strong-950);
+  }
+  .section-subtitle {
+    font-size: 12.5px;
+    color: var(--text-sub-600);
+    margin-top: 2px;
+  }
+
   .eyebrow {
     font-size: 11px; font-weight: 500;
     text-transform: uppercase; letter-spacing: 0.12em;
@@ -266,8 +295,19 @@
     text-transform: uppercase; letter-spacing: 0.1em;
     color: var(--text-soft-400);
   }
-  .hr { height: 1px; width: 100%; background: var(--stroke-soft-200); }
 
+  /* Stat value — display serif for the focal number */
+  .stat-value {
+    font-family: 'Gambarino', Georgia, serif;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: var(--text-strong-950);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hr { height: 1px; width: 100%; background: var(--stroke-soft-200); }
   .tabular { font-variant-numeric: tabular-nums; }
 }
 
