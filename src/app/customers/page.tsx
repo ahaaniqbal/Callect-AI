@@ -4,10 +4,12 @@ import { getCustomers, triggerCall, deleteCustomer, Customer } from '@/lib/api'
 import { formatCurrency, riskColor, cn } from '@/lib/utils'
 import {
   Phone, Plus, Search, Filter, Trash2, Pencil,
-  ChevronRight, AlertCircle, Check, X, Upload, Download
+  ChevronRight, AlertCircle, Check, X, Upload, Download, Activity
 } from 'lucide-react'
 import Link from 'next/link'
 import { useToast } from '@/lib/toast'
+import { logAudit } from '@/lib/audit'
+import { toCsv, download } from '@/lib/csv'
 
 const RISK_OPTIONS = ['', 'low', 'medium', 'high', 'critical']
 // const LANG_FLAGS: Record<string, string> = {
@@ -51,9 +53,10 @@ export default function CustomersPage() {
   setCalling(c.id)
   try {
     await triggerCall(c.id)
+    logAudit('call.triggered', { target: c.id, targetLabel: c.name, meta: { phone: c.phone, language: c.language_preference } })
     showToast(`📞 Call initiated to ${c.name}`)
   } catch (e) {
-    showError(e)  // ← replaces generic e.message
+    showError(e)
   } finally {
     setCalling(null)
   }
@@ -63,11 +66,27 @@ export default function CustomersPage() {
     if (!confirm(`Delete ${name}?`)) return
     try {
       await deleteCustomer(id)
+      logAudit('customer.deleted', { target: id, targetLabel: name })
       setCustomers(cs => cs.filter(c => c.id !== id))
       showToast('Customer deleted')
     } catch (e) {
-    showError(e)  // ← replaces generic 'Delete failed'
+      showError(e)
+    }
   }
+
+  const exportCsv = () => {
+    if (filtered.length === 0) return
+    const rows = filtered.map(c => ({
+      id: c.id, name: c.name, phone: c.phone, email: c.email || '',
+      loan_account: c.loan_account_number,
+      outstanding: c.outstanding_amount, emi: c.emi_amount,
+      dpd: c.days_past_due, risk: c.risk_level,
+      language: c.language_preference,
+      dnc: c.is_dnc, consent: c.consent_given,
+      total_calls: c.total_calls_made, last_outcome: c.last_call_outcome || '',
+    }))
+    download(`customers-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(rows))
+    globalToast('Exported', 'success', `${rows.length} customers downloaded as CSV.`)
   }
 
   const filtered = customers.filter(c =>
@@ -99,7 +118,13 @@ export default function CustomersPage() {
           <h2 className="page-title">Customers</h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{customers.length} borrowers in system</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
+  <Link href="/risk" className="btn-secondary flex items-center gap-2">
+    <Activity size={16} /> Risk view
+  </Link>
+  <button onClick={exportCsv} disabled={filtered.length === 0} className="btn-secondary flex items-center gap-2 disabled:opacity-50">
+    <Download size={16} /> Export CSV
+  </button>
   <button onClick={() => setShowImport(true)} className="btn-secondary flex items-center gap-2">
     <Upload size={16} /> Import CSV
   </button>

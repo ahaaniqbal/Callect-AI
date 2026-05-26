@@ -2,9 +2,10 @@
 import { useEffect, useState } from 'react'
 import { getCalls, getTranscript, Call, TranscriptEntry } from '@/lib/api'
 import { formatDate, formatDuration, outcomeColor, outcomeLabel, sentimentColor, cn } from '@/lib/utils'
-// import { PhoneCall, MessageSquare, X, Mic, Bot, Clock, Globe } from 'lucide-react'
-import { PhoneCall, MessageSquare, X, Mic, Bot, Clock, Globe, UserCheck, Play, Pause } from 'lucide-react'
+import { PhoneCall, MessageSquare, X, Mic, Bot, Clock, Globe, UserCheck, Play, Pause, Download } from 'lucide-react'
 import { useToast } from '@/lib/toast'
+import { logAudit } from '@/lib/audit'
+import { toCsv, download } from '@/lib/csv'
 
 const STATUS_COLOR: Record<string, string> = {
   completed:   'text-emerald-600 bg-emerald-50 dark:text-emerald-400 dark:bg-emerald-950/40',
@@ -68,11 +69,34 @@ export default function CallsPage() {
     return () => clearInterval(interval)
   }, [])
 
+  const exportCsv = () => {
+    if (calls.length === 0) return
+    const rows = calls.map(c => ({
+      id: c.id, customer_id: c.customer_id,
+      status: c.status, outcome: c.outcome || '',
+      language: c.language_used, duration_seconds: c.duration_seconds,
+      sentiment: c.sentiment_label || '',
+      promise_amount: c.promise_amount || 0,
+      promise_date: c.promise_date || '',
+      escalated: c.escalated_to_human,
+      initiated_at: c.initiated_at || '',
+      completed_at: c.completed_at || '',
+    }))
+    download(`calls-${new Date().toISOString().slice(0, 10)}.csv`, toCsv(rows))
+    showToast('Exported', 'success', `${rows.length} calls downloaded.`)
+    logAudit('report.generated', { targetLabel: 'Calls CSV', meta: { count: rows.length } })
+  }
+
   return (
     <div className="max-w-7xl mx-auto space-y-5">
-      <div>
-        <h2 className="page-title">Call Logs</h2>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{calls.length} total calls recorded</p>
+      <div className="flex items-start justify-between flex-wrap gap-3">
+        <div>
+          <h2 className="page-title">Call Logs</h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{calls.length} total calls recorded</p>
+        </div>
+        <button onClick={exportCsv} disabled={calls.length === 0} className="btn-secondary disabled:opacity-50">
+          <Download size={14} /> Export CSV
+        </button>
       </div>
 
       <div className="card overflow-hidden">
