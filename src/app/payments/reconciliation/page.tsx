@@ -119,32 +119,25 @@ export default function ReconciliationPage() {
       </Link>
 
       <div>
-        <h1 className="page-title flex items-center gap-2">
-          <Wallet size={24} className="text-emerald-500" />
-          Reconciliation
-        </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        <span className="eyebrow">Payments · reconciliation</span>
+        <h1 className="page-title mt-1.5">Reconciliation</h1>
+        <p className="text-[13px] text-text-sub-600 mt-2 max-w-xl">
           Upload your bank receipt CSV (UTR, amount, payer, date) and auto-match against promised payments.
         </p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="card p-4">
-          <p className="text-xs uppercase tracking-wider text-slate-400">Open promises</p>
-          <p className="text-2xl font-display font-bold text-amber-600 mt-1">{unhonoured.length}</p>
-        </div>
-        <div className="card p-4">
-          <p className="text-xs uppercase tracking-wider text-slate-400">Receipts loaded</p>
-          <p className="text-2xl font-display font-bold text-slate-900 dark:text-white mt-1">{receipts.length}</p>
-        </div>
-        <div className="card p-4">
-          <p className="text-xs uppercase tracking-wider text-slate-400">Matched</p>
-          <p className="text-2xl font-display font-bold text-emerald-600 mt-1">{matchedCount}</p>
-        </div>
-        <div className="card p-4">
-          <p className="text-xs uppercase tracking-wider text-slate-400">Unmatched</p>
-          <p className="text-2xl font-display font-bold text-rose-600 mt-1">{unmatchedCount}</p>
-        </div>
+        {[
+          { label: 'Open promises',  value: unhonoured.length, tone: 'text-warning-darker' },
+          { label: 'Receipts loaded', value: receipts.length,  tone: 'text-text-strong-950' },
+          { label: 'Matched',         value: matchedCount,     tone: 'text-success-darker' },
+          { label: 'Unmatched',       value: unmatchedCount,   tone: 'text-error-darker' },
+        ].map(s => (
+          <div key={s.label} className="card p-4">
+            <p className="text-[12px] font-medium text-text-sub-600">{s.label}</p>
+            <p className={cn('font-display text-[26px] leading-none mt-3 tabular', s.tone)}>{s.value}</p>
+          </div>
+        ))}
       </div>
 
       {/* Toolbar */}
@@ -185,7 +178,7 @@ export default function ReconciliationPage() {
               <div key={p.id} className="px-5 py-3 flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-slate-900 dark:text-white truncate">{p.customerName}</p>
-                  <p className="text-xs text-slate-400 mt-0.5">Due {formatDate(p.promisedDate)} · <span className={cn('uppercase tracking-wider font-semibold', p.stage === 'broken' ? 'text-rose-500' : 'text-amber-600')}>{p.stage}</span></p>
+                  <p className="text-[11px] text-text-soft-400 mt-1 tabular">Due {formatDate(p.promisedDate)} · <span className={cn('uppercase tracking-wider font-medium', p.stage === 'broken' ? 'text-error-darker' : 'text-warning-darker')}>{p.stage}</span></p>
                 </div>
                 <p className="text-sm font-bold text-slate-900 dark:text-white">{formatCurrency(p.amount)}</p>
               </div>
@@ -214,14 +207,14 @@ export default function ReconciliationPage() {
                   <div className="flex items-center gap-3 min-w-0">
                     <div className={cn(
                       'w-7 h-7 rounded-lg flex items-center justify-center shrink-0',
-                      match ? 'bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'
+                      match ? 'bg-success-lighter text-success-darker' : 'bg-bg-weak-50 text-text-soft-400'
                     )}>
                       {match ? <Check size={13} /> : <AlertTriangle size={13} />}
                     </div>
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-slate-900 dark:text-white truncate">{r.payerName}</p>
                       <p className="text-xs text-slate-400 font-mono truncate">{r.utr} · {formatDate(r.receivedAt)}</p>
-                      {match && <p className="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5">→ matched to {match.customerName}</p>}
+                      {match && <p className="text-[10.5px] text-success-darker mt-1">→ matched to {match.customerName}</p>}
                     </div>
                   </div>
                   <p className="text-sm font-bold text-slate-900 dark:text-white shrink-0">{formatCurrency(r.amount)}</p>

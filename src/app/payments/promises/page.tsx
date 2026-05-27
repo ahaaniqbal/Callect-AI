@@ -18,17 +18,17 @@ const STAGES: { id: PromiseStage; label: string; color: string; icon: any; desc:
 ]
 
 const STAGE_BG: Record<string, string> = {
-  amber: 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900',
-  brand: 'bg-brand-50 dark:bg-brand-950/30 border-brand-200 dark:border-brand-900',
-  rose: 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-900',
-  emerald: 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900',
+  amber:   'bg-warning-lighter border-transparent',
+  brand:   'bg-bg-weak-50 border-stroke-soft-200',
+  rose:    'bg-error-lighter   border-transparent',
+  emerald: 'bg-success-lighter border-transparent',
 }
 
 const STAGE_TEXT: Record<string, string> = {
-  amber: 'text-amber-700 dark:text-amber-400',
-  brand: 'text-brand-700 dark:text-brand-400',
-  rose: 'text-rose-700 dark:text-rose-400',
-  emerald: 'text-emerald-700 dark:text-emerald-400',
+  amber:   'text-warning-darker',
+  brand:   'text-text-sub-600',
+  rose:    'text-error-darker',
+  emerald: 'text-success-darker',
 }
 
 export default function PromisesPage() {
@@ -134,11 +134,9 @@ export default function PromisesPage() {
 
       <div className="flex items-start justify-between flex-wrap gap-3">
         <div>
-          <h1 className="page-title flex items-center gap-2">
-            <KanbanIcon size={24} className="text-brand-500" />
-            Promise-to-pay tracker
-          </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          <span className="eyebrow">Payments · promises</span>
+          <h1 className="page-title mt-1.5">Promise-to-pay tracker</h1>
+          <p className="text-[13px] text-text-sub-600 mt-2 max-w-lg">
             Drag cards across columns as promises move through their lifecycle. Updates are audit-logged.
           </p>
         </div>

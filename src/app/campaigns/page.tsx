@@ -10,10 +10,10 @@ import { logAudit } from '@/lib/audit'
 import { formatCurrency, formatDate, cn } from '@/lib/utils'
 
 const STATUS_BADGE: Record<CampaignStatus, string> = {
-  draft:     'text-slate-600 bg-slate-100 dark:bg-slate-800',
-  running:   'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40',
-  paused:    'text-amber-600 bg-amber-50 dark:bg-amber-950/40',
-  completed: 'text-brand-600 bg-brand-50 dark:bg-brand-950/40',
+  draft:     'text-text-sub-600 bg-bg-weak-50',
+  running:   'text-success-darker bg-success-lighter',
+  paused:    'text-warning-darker bg-warning-lighter',
+  completed: 'text-text-sub-600 bg-bg-weak-50',
 }
 
 const STATUS_ICON: Record<CampaignStatus, typeof PlayCircle> = {
@@ -69,52 +69,45 @@ export default function CampaignsPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6">
+    <div className="max-w-7xl mx-auto space-y-5">
       {/* Header */}
       <div className="flex items-start justify-between flex-wrap gap-3">
         <div>
-          <h1 className="page-title flex items-center gap-2">
-            <Megaphone size={24} className="text-cyan-500" />
-            Recovery campaigns
-          </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          <span className="eyebrow">Recovery</span>
+          <h1 className="page-title mt-1.5">Campaigns</h1>
+          <p className="text-[13px] text-text-sub-600 mt-2 max-w-lg leading-relaxed">
             Build a cohort, pick an agent, schedule the calling — and let the AI work the list.
           </p>
         </div>
         <Link href="/campaigns/new" className="btn-primary">
-          <Plus size={14} /> New campaign
+          <Plus size={13} /> New campaign
         </Link>
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="card p-4">
-          <p className="text-xs uppercase tracking-wider text-slate-400">Total campaigns</p>
-          <p className="text-2xl font-display font-bold text-slate-900 dark:text-white mt-1">{stats.total}</p>
-        </div>
-        <div className="card p-4">
-          <p className="text-xs uppercase tracking-wider text-slate-400">Currently running</p>
-          <p className="text-2xl font-display font-bold text-emerald-600 mt-1">{stats.running}</p>
-        </div>
-        <div className="card p-4">
-          <p className="text-xs uppercase tracking-wider text-slate-400">Calls today (est.)</p>
-          <p className="text-2xl font-display font-bold text-brand-600 mt-1">{stats.callsToday}</p>
-        </div>
-        <div className="card p-4">
-          <p className="text-xs uppercase tracking-wider text-slate-400">Total recovered</p>
-          <p className="text-2xl font-display font-bold text-emerald-600 mt-1">{formatCurrency(stats.recovered)}</p>
-        </div>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {[
+          { label: 'Total campaigns',    value: stats.total },
+          { label: 'Currently running',  value: stats.running },
+          { label: 'Calls today (est.)', value: stats.callsToday },
+          { label: 'Total recovered',    value: formatCurrency(stats.recovered) },
+        ].map(s => (
+          <div key={s.label} className="card p-4">
+            <p className="text-[12px] font-medium text-text-sub-600">{s.label}</p>
+            <p className="font-display text-[26px] leading-none mt-3 tabular text-text-strong-950">{s.value}</p>
+          </div>
+        ))}
       </div>
 
       {/* Filters */}
-      <div className="card p-4 flex flex-wrap items-center gap-3">
+      <div className="card p-2 flex flex-wrap items-center gap-2">
         <div className="relative flex-1 min-w-[240px]">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-soft-400" />
           <input
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Search campaigns…"
-            className="input pl-9 py-2 text-sm"
+            className="input pl-9 !h-9 text-[13px]"
           />
         </div>
         <div className="flex items-center gap-1">
@@ -123,10 +116,10 @@ export default function CampaignsPage() {
               key={s}
               onClick={() => setStatusFilter(s)}
               className={cn(
-                'px-3 py-1.5 rounded-lg text-xs font-medium transition-colors capitalize',
+                'px-2.5 py-1.5 rounded-md text-[12px] font-medium capitalize transition-colors',
                 statusFilter === s
-                  ? 'bg-brand-500 text-white'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  ? 'bg-primary-lighter text-primary-darker'
+                  : 'text-text-sub-600 hover:bg-bg-weak-50 hover:text-text-strong-950'
               )}
             >
               {s}
@@ -138,65 +131,61 @@ export default function CampaignsPage() {
       {/* List */}
       <div className="space-y-3">
         {filtered.length === 0 ? (
-          <div className="card p-12 text-center text-slate-400">
-            <Megaphone size={32} className="mx-auto mb-3 opacity-30" />
-            <p className="text-sm font-medium">No campaigns match your filters</p>
+          <div className="card p-14 text-center">
+            <Megaphone size={26} className="mx-auto mb-3 text-text-soft-400 opacity-50" />
+            <p className="text-[13px] font-medium text-text-strong-950">No campaigns match your filters</p>
             <Link href="/campaigns/new" className="btn-primary mt-4 inline-flex">
-              <Plus size={14} /> Create your first campaign
+              <Plus size={13} /> Create your first campaign
             </Link>
           </div>
         ) : filtered.map(c => {
           const conversionRate = c.callsMade ? Math.round((c.conversions / c.callsMade) * 100) : 0
           const StatusIcon = STATUS_ICON[c.status]
           return (
-            <Link key={c.id} href={`/campaigns/${c.id}`} className="card p-5 hover:border-brand-300 transition-all block">
+            <Link key={c.id} href={`/campaigns/${c.id}`} className="card p-5 hover:shadow-regular hover:border-primary-light transition-all block">
               <div className="flex items-start justify-between flex-wrap gap-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="font-display font-bold text-base text-slate-900 dark:text-white">{c.name}</p>
-                    <span className={cn('badge gap-1', STATUS_BADGE[c.status])}>
+                    <p className="text-[15px] font-medium text-text-strong-950">{c.name}</p>
+                    <span className={cn('inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10.5px] uppercase tracking-wider font-medium', STATUS_BADGE[c.status])}>
                       <StatusIcon size={10} /> {c.status}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-400 mt-1">
-                    Agent: <span className="font-mono">{agents[c.agentId] || c.agentId}</span> ·
-                    Started {formatDate(c.startDate)} → {formatDate(c.endDate)} ·
-                    {c.cohort.languages.join(', ')}
+                  <p className="text-[11.5px] text-text-soft-400 mt-1.5 tabular">
+                    Agent <span className="font-mono text-text-sub-600">{agents[c.agentId] || c.agentId}</span> · {formatDate(c.startDate)} → {formatDate(c.endDate)} · {c.cohort.languages.join(', ')}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
                   {(c.status === 'running' || c.status === 'paused') && (
                     <button
                       onClick={(e) => { e.preventDefault(); toggle(c) }}
-                      className={cn('btn-secondary', c.status === 'paused' && 'text-emerald-600')}
+                      className="btn-secondary"
                     >
-                      {c.status === 'running' ? <><PauseCircle size={14} /> Pause</> : <><PlayCircle size={14} /> Resume</>}
+                      {c.status === 'running' ? <><PauseCircle size={13} /> Pause</> : <><PlayCircle size={13} /> Resume</>}
                     </button>
                   )}
                 </div>
               </div>
 
-              <div className="mt-4 grid grid-cols-2 md:grid-cols-5 gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
-                <div>
-                  <div className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-slate-400"><Users size={9} /> Cohort</div>
-                  <p className="text-lg font-display font-bold text-slate-900 dark:text-white mt-0.5">{c.borrowersInCohort}</p>
-                </div>
-                <div>
-                  <div className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-slate-400"><Phone size={9} /> Calls</div>
-                  <p className="text-lg font-display font-bold text-slate-900 dark:text-white mt-0.5">{c.callsMade}</p>
-                </div>
-                <div>
-                  <div className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-slate-400"><CheckCircle size={9} /> Conv.</div>
-                  <p className="text-lg font-display font-bold text-emerald-600 mt-0.5">{c.conversions}</p>
-                </div>
-                <div>
-                  <div className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-slate-400"><TrendingUp size={9} /> Rate</div>
-                  <p className="text-lg font-display font-bold text-brand-600 mt-0.5">{conversionRate}%</p>
-                </div>
-                <div>
-                  <div className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-slate-400"><IndianRupee size={9} /> Recovered</div>
-                  <p className="text-lg font-display font-bold text-emerald-600 mt-0.5">{formatCurrency(c.totalRecovered)}</p>
-                </div>
+              <div className="mt-4 grid grid-cols-2 md:grid-cols-5 gap-3 pt-4 border-t border-stroke-soft-200">
+                {[
+                  { icon: Users,       label: 'Cohort',     value: c.borrowersInCohort },
+                  { icon: Phone,       label: 'Calls',      value: c.callsMade },
+                  { icon: CheckCircle, label: 'Conv.',      value: c.conversions },
+                  { icon: TrendingUp,  label: 'Rate',       value: `${conversionRate}%` },
+                  { icon: IndianRupee, label: 'Recovered',  value: formatCurrency(c.totalRecovered) },
+                ].map(s => {
+                  const Icon = s.icon
+                  return (
+                    <div key={s.label}>
+                      <div className="flex items-center gap-1.5 text-text-soft-400">
+                        <Icon size={10} strokeWidth={1.75} />
+                        <span className="text-[10px] uppercase tracking-wider font-medium">{s.label}</span>
+                      </div>
+                      <p className="font-display text-[20px] leading-none mt-2 tabular text-text-strong-950">{s.value}</p>
+                    </div>
+                  )
+                })}
               </div>
             </Link>
           )

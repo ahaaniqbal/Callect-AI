@@ -11,10 +11,10 @@ import { logAudit } from '@/lib/audit'
 import { formatCurrency, formatDate, cn } from '@/lib/utils'
 
 const STATUS_COLORS: Record<PaymentLink['status'], string> = {
-  pending: 'text-amber-600 bg-amber-50 dark:bg-amber-950/40',
-  paid: 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40',
-  expired: 'text-slate-500 bg-slate-100 dark:bg-slate-800',
-  cancelled: 'text-rose-600 bg-rose-50 dark:bg-rose-950/40',
+  pending:   'text-warning-darker bg-warning-lighter',
+  paid:      'text-success-darker bg-success-lighter',
+  expired:   'text-text-sub-600   bg-bg-weak-50',
+  cancelled: 'text-error-darker   bg-error-lighter',
 }
 
 export default function PaymentLinksPage() {
@@ -108,11 +108,9 @@ export default function PaymentLinksPage() {
       </Link>
 
       <div>
-        <h1 className="page-title flex items-center gap-2">
-          <IndianRupee size={24} className="text-emerald-500" />
-          Razorpay payment links
-        </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        <span className="eyebrow">Payments · links</span>
+        <h1 className="page-title mt-1.5">Razorpay payment links</h1>
+        <p className="text-[13px] text-text-sub-600 mt-2 max-w-xl">
           Generate a tokenized payment URL for any borrower. Share via WhatsApp, SMS, or email.
         </p>
       </div>
@@ -141,14 +139,14 @@ export default function PaymentLinksPage() {
                 onClick={() => setCustomerId(c.id)}
                 className={cn(
                   'w-full flex items-center justify-between gap-2 px-3 py-2 text-left text-sm transition-colors',
-                  customerId === c.id ? 'bg-brand-50 dark:bg-brand-950/40' : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                  customerId === c.id ? 'bg-bg-weak-50' : 'hover:bg-bg-weak-50'
                 )}
               >
                 <div className="min-w-0 flex-1">
                   <p className="font-medium text-slate-900 dark:text-white truncate">{c.name}</p>
                   <p className="text-xs text-slate-400 font-mono truncate">{c.loan_account_number} · {c.phone}</p>
                 </div>
-                <p className="text-xs font-semibold text-rose-600 shrink-0">{formatCurrency(c.outstanding_amount)}</p>
+                <p className="text-[11.5px] font-medium text-text-strong-950 tabular shrink-0">{formatCurrency(c.outstanding_amount)}</p>
               </button>
             ))}
           </div>
@@ -203,9 +201,9 @@ export default function PaymentLinksPage() {
               <p className="text-sm text-slate-500 dark:text-slate-400">{s.label}</p>
               <p className={cn(
                 'text-xl font-display font-bold',
-                s.color === 'emerald' && 'text-emerald-600',
-                s.color === 'amber' && 'text-amber-600',
-                s.color === 'brand' && 'text-brand-600',
+                s.color === 'emerald' && 'text-success-darker',
+                s.color === 'amber'   && 'text-warning-darker',
+                s.color === 'brand'   && 'text-text-strong-950',
               )}>{s.value}</p>
             </div>
           ))}
@@ -237,7 +235,7 @@ export default function PaymentLinksPage() {
                     href={l.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-xs font-mono text-brand-500 hover:text-brand-600 truncate block mt-0.5"
+                    className="text-[11.5px] font-mono text-text-sub-600 hover:text-text-strong-950 truncate block mt-0.5"
                   >
                     {l.url}
                   </a>
@@ -251,7 +249,7 @@ export default function PaymentLinksPage() {
                     className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"
                     title="Copy URL"
                   >
-                    {copied === l.id ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+                    {copied === l.id ? <Check size={13} className="text-success-darker" /> : <Copy size={13} />}
                   </button>
                   <a
                     href={l.url}
@@ -265,7 +263,7 @@ export default function PaymentLinksPage() {
                   {l.status === 'pending' && (
                     <button
                       onClick={() => cancel(l.id)}
-                      className="p-2 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-500 hover:text-rose-500"
+                      className="p-1.5 rounded-md hover:bg-error-lighter text-text-soft-400 hover:text-error-darker"
                       title="Cancel"
                     >
                       <Trash2 size={14} />

@@ -114,7 +114,7 @@ export default function NewCampaignPage() {
       <div className="space-y-5">
         <div className="card p-5">
           <div className="flex items-center gap-2 mb-3">
-            <Users size={15} className="text-brand-500" />
+            <Users size={15} className="text-text-sub-600" strokeWidth={1.75} />
             <p className="font-semibold text-sm text-slate-900 dark:text-white">Risk profile</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -125,8 +125,8 @@ export default function NewCampaignPage() {
                 className={cn(
                   'rounded-xl px-3 py-2.5 text-sm font-medium capitalize transition-all',
                   riskLevels.includes(r)
-                    ? 'bg-brand-500 text-white shadow-sm'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
+                    ? 'bg-primary-base text-white shadow-button'
+                    : 'bg-bg-weak-50 text-text-sub-600 hover:bg-bg-soft-200 hover:text-text-strong-950'
                 )}
               >
                 {r}
@@ -164,8 +164,8 @@ export default function NewCampaignPage() {
                 className={cn(
                   'rounded-xl px-3 py-2 text-sm font-medium transition-all',
                   languages.includes(l.code)
-                    ? 'bg-brand-500 text-white shadow-sm'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200'
+                    ? 'bg-primary-base text-white shadow-button'
+                    : 'bg-bg-weak-50 text-text-sub-600 hover:bg-bg-soft-200 hover:text-text-strong-950'
                 )}
               >
                 {l.label}
@@ -174,15 +174,15 @@ export default function NewCampaignPage() {
           </div>
         </div>
 
-        <div className="card p-5 bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900">
+        <div className="card p-5 bg-primary-lighter border-transparent">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs uppercase tracking-widest font-semibold text-emerald-700 dark:text-emerald-300">Matching borrowers</p>
-              <p className="text-3xl font-display font-bold text-emerald-700 dark:text-emerald-300 mt-1">{matchedBorrowers.length}</p>
+              <p className="text-[10px] uppercase tracking-widest font-medium text-primary-darker">Matching borrowers</p>
+              <p className="font-display text-[32px] leading-none text-primary-darker tabular mt-2">{matchedBorrowers.length}</p>
             </div>
             <div className="text-right">
-              <p className="text-xs text-emerald-600 dark:text-emerald-400">Total outstanding</p>
-              <p className="text-lg font-display font-bold text-emerald-700 dark:text-emerald-300 mt-0.5">
+              <p className="text-[11px] text-primary-darker/80">Total outstanding</p>
+              <p className="font-display text-[20px] leading-none text-primary-darker mt-1 tabular">
                 {formatCurrency(matchedBorrowers.reduce((s, c) => s + c.outstanding_amount, 0))}
               </p>
             </div>
@@ -195,31 +195,37 @@ export default function NewCampaignPage() {
       <div className="space-y-5">
         <div className="card p-5">
           <div className="flex items-center gap-2 mb-3">
-            <Bot size={15} className="text-brand-500" />
+            <Bot size={15} className="text-text-sub-600" strokeWidth={1.75} />
             <p className="font-semibold text-sm text-slate-900 dark:text-white">Pick an AI agent</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            {agents.map(a => (
-              <button
-                key={a.id}
-                onClick={() => setAgentId(a.id)}
-                className={cn(
-                  'card p-3 text-left transition-all',
-                  agentId === a.id ? 'ring-2 ring-brand-500 border-brand-500' : 'hover:border-slate-300'
-                )}
-              >
-                <div className="flex items-center gap-3">
-                  <div className={cn('w-10 h-10 rounded-full bg-gradient-to-br flex items-center justify-center text-white font-bold text-sm', a.color)}>
-                    {a.name[0]}
+            {agents.map(a => {
+              const on = agentId === a.id
+              return (
+                <button
+                  key={a.id}
+                  onClick={() => setAgentId(a.id)}
+                  className={cn(
+                    'card p-3 text-left transition-all',
+                    on ? 'border-text-strong-950 bg-bg-weak-50' : 'hover:bg-bg-weak-50'
+                  )}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className={cn(
+                      'w-9 h-9 rounded-md flex items-center justify-center font-display text-[15px]',
+                      on ? 'bg-primary-base text-white' : 'bg-primary-lighter text-primary-darker'
+                    )}>
+                      {a.name[0]}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[13px] font-medium text-text-strong-950 truncate">{a.name}</p>
+                      <p className="text-[11px] text-text-soft-400 truncate">{a.language_label} · {a.tone}</p>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <p className="font-semibold text-sm text-slate-900 dark:text-white truncate">{a.name}</p>
-                    <p className="text-[11px] text-slate-400 truncate">{a.flag} {a.language_label} · {a.tone}</p>
-                  </div>
-                </div>
-                <p className="text-[10px] text-emerald-600 font-semibold mt-2 uppercase tracking-wider">{a.successRate}% success</p>
-              </button>
-            ))}
+                  <p className="text-[10px] text-success-darker font-medium mt-2.5 uppercase tracking-wider tabular">{a.successRate}% success</p>
+                </button>
+              )
+            })}
           </div>
         </div>
 
@@ -235,7 +241,7 @@ export default function NewCampaignPage() {
       <div className="space-y-5">
         <div className="card p-5">
           <div className="flex items-center gap-2 mb-3">
-            <CalendarClock size={15} className="text-brand-500" />
+            <CalendarClock size={15} className="text-text-sub-600" strokeWidth={1.75} />
             <p className="font-semibold text-sm text-slate-900 dark:text-white">Campaign window</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -260,10 +266,10 @@ export default function NewCampaignPage() {
 
         <div className="card p-5">
           <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2 block">Max calls per borrower per day (RBI max: 3)</label>
-          <input type="range" min={1} max={3} value={maxPerDay} onChange={e => setMaxPerDay(Number(e.target.value))} className="w-full accent-brand-500" />
+          <input type="range" min={1} max={3} value={maxPerDay} onChange={e => setMaxPerDay(Number(e.target.value))} className="w-full accent-primary-base" />
           <div className="flex justify-between text-xs text-slate-400 mt-2">
             <span>1 call</span>
-            <span className="font-bold text-brand-500">{maxPerDay} calls/day</span>
+            <span className="font-semibold text-text-strong-950 tabular">{maxPerDay} calls/day</span>
             <span>3 calls</span>
           </div>
         </div>
@@ -280,7 +286,7 @@ export default function NewCampaignPage() {
       <div className="space-y-5">
         <div className="card p-6">
           <div className="flex items-center gap-2 mb-4">
-            <FileCheck size={16} className="text-emerald-500" />
+            <FileCheck size={14} className="text-success-darker" strokeWidth={1.75} />
             <p className="font-display font-bold text-base text-slate-900 dark:text-white">Ready to launch</p>
           </div>
 
@@ -305,9 +311,9 @@ export default function NewCampaignPage() {
           </div>
         </div>
 
-        <div className="card p-4 bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900 flex gap-3">
-          <Check size={16} className="text-amber-600 shrink-0 mt-0.5" />
-          <p className="text-xs text-amber-700 dark:text-amber-300">
+        <div className="card p-4 bg-warning-lighter border-transparent flex gap-3">
+          <Check size={14} className="text-warning-darker shrink-0 mt-0.5" />
+          <p className="text-[12px] text-warning-darker leading-relaxed">
             This campaign will start calling matching borrowers within the configured window. You can pause or cancel anytime from the campaign detail page.
           </p>
         </div>
