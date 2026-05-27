@@ -166,11 +166,11 @@ export default function GlobalSearch() {
                 onMouseEnter={() => setActiveIdx(i)}
                 className={cn(
                   'w-full flex items-center gap-3 px-5 py-2.5 text-left transition-colors',
-                  i === activeIdx ? 'bg-brand-50 dark:bg-brand-950/30' : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                  i === activeIdx ? 'bg-primary-lighter' : 'hover:bg-bg-weak-50'
                 )}
               >
-                <div className={cn('w-8 h-8 rounded-lg flex items-center justify-center', i === activeIdx ? 'bg-brand-100 dark:bg-brand-900' : 'bg-slate-100 dark:bg-slate-800')}>
-                  <Icon size={14} className={i === activeIdx ? 'text-brand-600' : 'text-slate-500'} />
+                <div className={cn('w-8 h-8 rounded-md flex items-center justify-center', i === activeIdx ? 'bg-primary-base text-white' : 'bg-bg-weak-50 text-text-sub-600')}>
+                  <Icon size={13} strokeWidth={1.75} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-slate-900 dark:text-white truncate">{r.label}</p>

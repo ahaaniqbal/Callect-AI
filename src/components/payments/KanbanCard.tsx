@@ -1,14 +1,14 @@
 'use client'
-import { GripVertical, IndianRupee, Calendar, MessageCircle } from 'lucide-react'
+import { GripVertical, Calendar, MessageCircle } from 'lucide-react'
 import Link from 'next/link'
 import { formatCurrency, formatDate, cn } from '@/lib/utils'
 import type { PaymentPromise, PromiseStage } from '@/lib/mocks/payments'
 
 const STAGE_ACCENT: Record<PromiseStage, string> = {
-  pending:   'border-l-amber-400',
-  confirmed: 'border-l-brand-400',
-  broken:    'border-l-rose-400',
-  honored:   'border-l-emerald-400',
+  pending:   'border-l-warning-base',
+  confirmed: 'border-l-text-soft-400',
+  broken:    'border-l-error-base',
+  honored:   'border-l-primary-base',
 }
 
 export default function KanbanCard({ promise, onDragStart }: { promise: PaymentPromise; onDragStart: (id: string) => void }) {
@@ -20,33 +20,30 @@ export default function KanbanCard({ promise, onDragStart }: { promise: PaymentP
       draggable
       onDragStart={() => onDragStart(promise.id)}
       className={cn(
-        'card p-3 cursor-grab active:cursor-grabbing border-l-4 hover:shadow-card-hover',
+        'bg-bg-white-0 rounded-md p-3 cursor-grab active:cursor-grabbing border border-stroke-soft-200 border-l-2 hover:shadow-button transition-shadow',
         STAGE_ACCENT[promise.stage]
       )}
     >
-      <div className="flex items-start justify-between gap-2 mb-2">
-        <Link href={`/customers/${promise.customerId}`} className="font-semibold text-sm text-slate-900 dark:text-white hover:text-brand-500 truncate">
+      <div className="flex items-start justify-between gap-2 mb-1.5">
+        <Link href={`/customers/${promise.customerId}`} className="text-[13px] font-medium text-text-strong-950 hover:underline truncate">
           {promise.customerName}
         </Link>
-        <GripVertical size={14} className="text-slate-300 shrink-0 mt-0.5" />
+        <GripVertical size={13} className="text-text-disabled-300 shrink-0 mt-0.5" />
       </div>
-      <div className="flex items-center gap-2 text-xs">
-        <IndianRupee size={11} className="text-emerald-500" />
-        <span className="font-semibold text-slate-700 dark:text-slate-300">{formatCurrency(promise.amount)}</span>
-      </div>
-      <div className="flex items-center gap-2 text-[11px] text-slate-400 mt-1">
-        <Calendar size={10} />
+      <p className="font-display text-[18px] leading-none text-text-strong-950 tabular">{formatCurrency(promise.amount)}</p>
+      <div className="flex items-center gap-1.5 text-[11px] text-text-soft-400 mt-2 tabular">
+        <Calendar size={10} strokeWidth={1.75} />
         <span>{formatDate(promise.promisedDate)}</span>
         {dueIn !== 0 && promise.stage === 'pending' && (
-          <span className={cn('font-semibold', overdue ? 'text-rose-500' : 'text-amber-500')}>
+          <span className={cn('font-medium ml-auto', overdue ? 'text-error-darker' : 'text-warning-darker')}>
             {overdue ? `${Math.abs(dueIn)}d overdue` : `${dueIn}d`}
           </span>
         )}
       </div>
       {promise.notes && (
-        <div className="mt-2 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-start gap-1.5 text-[11px] text-slate-500">
-          <MessageCircle size={10} className="mt-0.5 shrink-0" />
-          <span className="line-clamp-2">{promise.notes}</span>
+        <div className="mt-3 pt-2.5 border-t border-stroke-soft-200 flex items-start gap-1.5 text-[11px] text-text-sub-600">
+          <MessageCircle size={10} className="mt-0.5 shrink-0" strokeWidth={1.75} />
+          <span className="line-clamp-2 leading-relaxed">{promise.notes}</span>
         </div>
       )}
     </div>

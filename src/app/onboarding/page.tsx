@@ -106,8 +106,8 @@ export default function OnboardingPage() {
     body = (
       <div className="space-y-5">
         <div className="card p-6 flex items-start gap-4">
-          <div className="w-11 h-11 rounded-xl bg-brand-50 dark:bg-brand-950/40 flex items-center justify-center">
-            <Building2 size={20} className="text-brand-500" />
+          <div className="w-11 h-11 rounded-md bg-primary-lighter flex items-center justify-center">
+            <Building2 size={18} className="text-primary-darker" strokeWidth={1.75} />
           </div>
           <div className="flex-1 space-y-4">
             <div>
@@ -258,7 +258,7 @@ export default function OnboardingPage() {
               <button
                 type="button"
                 onClick={() => setInvites(prev => prev.filter((_, idx) => idx !== i))}
-                className="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-400 hover:text-rose-500 transition-colors"
+                className="p-2 rounded-md border border-stroke-soft-200 hover:bg-error-lighter hover:border-transparent text-text-soft-400 hover:text-error-darker transition-colors"
                 title="Remove"
               >
                 <X size={15} />
@@ -274,10 +274,10 @@ export default function OnboardingPage() {
           </button>
         </div>
 
-        <div className="mt-6 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 flex gap-3">
-          <Sparkles size={16} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-          <p className="text-xs text-emerald-700 dark:text-emerald-300">
-            You&apos;re almost done! Click <strong>Launch dashboard</strong> below to enter your fully-configured recovery platform.
+        <div className="mt-6 p-4 rounded-md bg-primary-lighter border border-transparent flex gap-2.5">
+          <Sparkles size={13} className="text-primary-darker shrink-0 mt-0.5" strokeWidth={1.75} />
+          <p className="text-[12px] text-primary-darker leading-relaxed">
+            You&apos;re almost done. Click <span className="font-medium">Launch dashboard</span> below to enter your fully-configured recovery platform.
           </p>
         </div>
       </div>
@@ -306,7 +306,7 @@ export default function OnboardingPage() {
       nextLabel={step === STEPS.length ? 'Launch dashboard' : 'Continue'}
       nextDisabled={step === 1 ? !bankName : step === 2 ? languages.length === 0 : false}
     >
-      <div className="flex items-center gap-2 text-brand-500 mb-4 opacity-70">{stepIcon}</div>
+      <div className="flex items-center gap-2 text-text-soft-400 mb-5">{stepIcon}</div>
       {body}
     </StepShell>
   )

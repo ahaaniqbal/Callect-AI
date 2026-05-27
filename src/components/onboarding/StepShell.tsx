@@ -1,6 +1,6 @@
 'use client'
 import { ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, Bot, Check } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface Props {
@@ -21,13 +21,15 @@ export default function StepShell({
   nextLabel = 'Continue', nextDisabled, children, stepLabels,
 }: Props) {
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg)]">
+    <div className="min-h-screen flex flex-col bg-bg-weak-50">
       {/* Header */}
-      <header className="px-6 py-5 border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-gray-950 flex items-center gap-3">
-        <div className="w-8 h-8 rounded-xl bg-brand-500 flex items-center justify-center">
-          <Bot size={16} className="text-white" />
+      <header className="px-6 h-14 border-b border-stroke-soft-200 bg-bg-white-0 flex items-center gap-2.5">
+        <div className="w-7 h-7 rounded-lg bg-primary-base flex items-center justify-center shadow-button">
+          <span className="text-white text-[11px] font-bold tracking-tight">LR</span>
         </div>
-        <p className="font-display font-bold text-sm text-slate-900 dark:text-white">LoanRecovery — Setup</p>
+        <p className="text-[14px] font-medium text-text-strong-950 tracking-tight">LoanRecovery</p>
+        <span className="text-text-soft-400 mx-1">·</span>
+        <p className="text-[13px] text-text-sub-600">Setup</p>
       </header>
 
       <div className="flex-1 flex items-start justify-center px-6 py-10">
@@ -40,17 +42,17 @@ export default function StepShell({
               return (
                 <div key={i} className="flex-1 flex items-center gap-2">
                   <div className={cn(
-                    'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all',
-                    done ? 'bg-emerald-500 text-white' :
-                    active ? 'bg-brand-500 text-white ring-4 ring-brand-100 dark:ring-brand-950' :
-                    'bg-slate-200 dark:bg-slate-800 text-slate-400'
+                    'w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-medium transition-all tabular',
+                    done ? 'bg-primary-base text-white' :
+                    active ? 'bg-text-strong-950 text-bg-white-0 ring-4 ring-bg-weak-50' :
+                    'bg-bg-soft-200 text-text-soft-400'
                   )}>
-                    {done ? <Check size={13} /> : i + 1}
+                    {done ? <Check size={11} strokeWidth={2.5} /> : i + 1}
                   </div>
                   {i < totalSteps - 1 && (
                     <div className={cn(
-                      'flex-1 h-0.5 rounded-full',
-                      done ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-800'
+                      'flex-1 h-px',
+                      done ? 'bg-primary-base' : 'bg-stroke-soft-200'
                     )} />
                   )}
                 </div>
@@ -59,12 +61,12 @@ export default function StepShell({
           </div>
 
           {stepLabels && (
-            <p className="text-xs uppercase tracking-widest font-semibold text-brand-500 mb-2">
-              Step {step} of {totalSteps} · {stepLabels[step - 1]}
+            <p className="eyebrow mb-2">
+              Step <span className="tabular">{step}</span> of <span className="tabular">{totalSteps}</span> · {stepLabels[step - 1]}
             </p>
           )}
-          <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white">{title}</h1>
-          {subtitle && <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{subtitle}</p>}
+          <h1 className="display-h1">{title}</h1>
+          {subtitle && <p className="mt-3 text-[14px] text-text-sub-600 leading-relaxed">{subtitle}</p>}
 
           <div className="mt-8">{children}</div>
 
@@ -75,11 +77,11 @@ export default function StepShell({
               disabled={!onBack || step === 1}
               className="btn-secondary disabled:opacity-30 disabled:pointer-events-none"
             >
-              <ArrowLeft size={15} /> Back
+              <ArrowLeft size={13} /> Back
             </button>
             <button type="button" onClick={onNext} disabled={nextDisabled} className="btn-primary disabled:opacity-50">
               {nextLabel}
-              <ArrowRight size={15} />
+              <ArrowRight size={13} />
             </button>
           </div>
         </div>

@@ -335,59 +335,56 @@ function AddCustomerModal({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-lg animate-slide-up">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800">
-          <h3 className="font-display font-bold text-slate-900 dark:text-white">Add Customer</h3>
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
-            <X size={16} className="text-slate-400" />
+    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={onClose}>
+      <div className="bg-bg-white-0 rounded-xl shadow-medium border border-stroke-soft-200 w-full max-w-lg" onClick={e => e.stopPropagation()}>
+        <div className="flex items-center justify-between px-5 py-4 border-b border-stroke-soft-200">
+          <p className="section-title">Add customer</p>
+          <button onClick={onClose} className="p-1.5 rounded-md hover:bg-bg-weak-50 text-text-soft-400">
+            <X size={14} />
           </button>
         </div>
-        <div className="p-6 space-y-4">
-          {error && <p className="text-sm text-rose-500 bg-rose-50 dark:bg-rose-950/40 px-3 py-2 rounded-lg">{error}</p>}
+        <div className="p-5 space-y-4">
+          {error && (
+            <p className="text-[12px] text-error-darker bg-error-lighter px-3 py-2 rounded-md">{error}</p>
+          )}
           <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 block">Full Name *</label>
-              <input className="input" placeholder="Rahul Sharma" value={form.name} onChange={e => set('name', e.target.value)} />
-            </div>
-            <div>
-              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 block">Phone *</label>
-              <input className="input" placeholder="+91817107785" value={form.phone} onChange={e => set('phone', e.target.value)} />
-            </div>
-            <div>
-              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 block">Loan Account *</label>
-              <input className="input" placeholder="LN-2024-001" value={form.loan_account_number} onChange={e => set('loan_account_number', e.target.value)} />
-            </div>
-            <div>
-              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 block">Days Past Due</label>
-              <input className="input" type="number" value={form.days_past_due} onChange={e => set('days_past_due', e.target.value)} />
-            </div>
-            <div>
-              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 block">Outstanding (₹)</label>
-              <input className="input" type="number" placeholder="85000" value={form.outstanding_amount} onChange={e => set('outstanding_amount', e.target.value)} />
-            </div>
-            <div>
-              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 block">EMI Amount (₹)</label>
-              <input className="input" type="number" placeholder="8500" value={form.emi_amount} onChange={e => set('emi_amount', e.target.value)} />
-            </div>
+            {[
+              { k: 'name',                label: 'Full name *',     ph: 'Rahul Sharma' },
+              { k: 'phone',               label: 'Phone *',         ph: '+919876543210' },
+              { k: 'loan_account_number', label: 'Loan account *',  ph: 'LN-2024-001' },
+              { k: 'days_past_due',       label: 'Days past due',   ph: '0', type: 'number' },
+              { k: 'outstanding_amount',  label: 'Outstanding (₹)', ph: '85000', type: 'number' },
+              { k: 'emi_amount',          label: 'EMI amount (₹)',  ph: '8500',  type: 'number' },
+            ].map(f => (
+              <div key={f.k}>
+                <label className="text-[11.5px] font-medium text-text-strong-950 mb-1.5 block">{f.label}</label>
+                <input
+                  className="input text-[13px]"
+                  type={f.type || 'text'}
+                  placeholder={f.ph}
+                  value={(form as any)[f.k]}
+                  onChange={e => set(f.k, e.target.value)}
+                />
+              </div>
+            ))}
             <div className="col-span-2">
-              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 block">Language</label>
-              <select className="input" value={form.language_preference} onChange={e => set('language_preference', e.target.value)}>
+              <label className="text-[11.5px] font-medium text-text-strong-950 mb-1.5 block">Language</label>
+              <select className="input text-[13px]" value={form.language_preference} onChange={e => set('language_preference', e.target.value)}>
                 {['hindi','english','tamil','telugu','marathi','bengali','kannada','gujarati','hinglish'].map(l => (
                   <option key={l} value={l}>{l.charAt(0).toUpperCase() + l.slice(1)}</option>
                 ))}
               </select>
             </div>
-            <div className="col-span-2 flex items-center gap-2">
-              <input type="checkbox" id="consent" checked={form.consent_given} onChange={e => set('consent_given', e.target.checked)} className="rounded" />
-              <label htmlFor="consent" className="text-sm text-slate-600 dark:text-slate-400">Customer has given consent to be contacted</label>
-            </div>
+            <label className="col-span-2 flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" checked={form.consent_given} onChange={e => set('consent_given', e.target.checked)} className="w-4 h-4 accent-primary-base" />
+              <span className="text-[12.5px] text-text-strong-950">Customer has given consent to be contacted</span>
+            </label>
           </div>
         </div>
-        <div className="flex justify-end gap-2 px-6 py-4 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex justify-end gap-2 px-5 py-3.5 border-t border-stroke-soft-200">
           <button onClick={onClose} className="btn-secondary">Cancel</button>
-          <button onClick={handleSubmit} disabled={saving} className="btn-primary">
-            {saving ? 'Saving...' : 'Add Customer'}
+          <button onClick={handleSubmit} disabled={saving} className="btn-primary disabled:opacity-50">
+            {saving ? 'Saving…' : 'Add customer'}
           </button>
         </div>
       </div>
@@ -484,50 +481,47 @@ function ImportCSVModal({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-lg animate-slide-up">
+    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={onClose}>
+      <div className="bg-bg-white-0 rounded-xl shadow-medium border border-stroke-soft-200 w-full max-w-lg" onClick={e => e.stopPropagation()}>
 
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-stroke-soft-200">
           <div>
-            <h3 className="font-display font-bold text-slate-900 dark:text-white">Import Customers</h3>
-            <p className="text-xs text-slate-400 mt-0.5">Upload a CSV file to bulk-add borrowers</p>
+            <p className="section-title">Import customers</p>
+            <p className="section-subtitle">Upload a CSV file to bulk-add borrowers</p>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
-            <X size={16} className="text-slate-400" />
+          <button onClick={onClose} className="p-1.5 rounded-md hover:bg-bg-weak-50 text-text-soft-400">
+            <X size={14} />
           </button>
         </div>
 
-        <div className="p-6 space-y-4">
+        <div className="p-5 space-y-3">
 
-          {/* Template download */}
           <button
             onClick={downloadTemplate}
-            className="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-dashed border-slate-200 dark:border-slate-700 hover:border-brand-400 hover:bg-brand-50/50 dark:hover:bg-brand-950/20 transition-all group"
+            className="w-full flex items-center justify-between px-4 py-3 rounded-md border border-dashed border-stroke-sub-300 hover:border-text-strong-950 hover:bg-bg-weak-50 transition-all group"
           >
-            <div className="flex items-center gap-3">
-              <Download size={16} className="text-slate-400 group-hover:text-brand-500 transition-colors" />
+            <div className="flex items-center gap-2.5">
+              <Download size={14} className="text-text-sub-600" strokeWidth={1.75} />
               <div className="text-left">
-                <p className="text-sm font-medium text-slate-700 dark:text-slate-300">Download template</p>
-                <p className="text-xs text-slate-400">priyaai_customers_template.csv</p>
+                <p className="text-[13px] font-medium text-text-strong-950">Download template</p>
+                <p className="text-[11px] text-text-soft-400 font-mono">customers_template.csv</p>
               </div>
             </div>
-            <span className="text-xs text-brand-500 font-medium">Download</span>
+            <span className="text-[11px] font-medium uppercase tracking-wider text-text-sub-600 group-hover:text-text-strong-950">Download</span>
           </button>
 
-          {/* Drop zone */}
           <div
             onDragOver={e => { e.preventDefault(); setDragOver(true) }}
             onDragLeave={() => setDragOver(false)}
             onDrop={handleDrop}
             onClick={() => document.getElementById('csv-input')?.click()}
             className={cn(
-              'relative cursor-pointer rounded-xl border-2 border-dashed p-8 text-center transition-all',
+              'relative cursor-pointer rounded-md border border-dashed p-8 text-center transition-all',
               dragOver
-                ? 'border-brand-400 bg-brand-50 dark:bg-brand-950/20'
+                ? 'border-primary-base bg-primary-lighter'
                 : file
-                ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/20'
-                : 'border-slate-200 dark:border-slate-700 hover:border-brand-300 hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                ? 'border-success-base bg-success-lighter'
+                : 'border-stroke-sub-300 hover:border-text-strong-950 hover:bg-bg-weak-50'
             )}
           >
             <input
@@ -539,41 +533,40 @@ function ImportCSVModal({ onClose }: { onClose: () => void }) {
             />
             {file ? (
               <>
-                <div className="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-900/40 flex items-center justify-center mx-auto mb-3">
-                  <Check size={20} className="text-emerald-600 dark:text-emerald-400" />
+                <div className="w-9 h-9 rounded-full bg-success-base flex items-center justify-center mx-auto mb-3">
+                  <Check size={16} className="text-white" strokeWidth={2.5} />
                 </div>
-                <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">{file.name}</p>
-                <p className="text-xs text-slate-400 mt-1">{(file.size / 1024).toFixed(1)} KB — click to change</p>
+                <p className="text-[13px] font-medium text-success-darker">{file.name}</p>
+                <p className="text-[11px] text-success-darker/70 mt-1 tabular">{(file.size / 1024).toFixed(1)} KB — click to change</p>
               </>
             ) : (
               <>
-                <div className="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center mx-auto mb-3">
-                  <Upload size={20} className="text-slate-400" />
+                <div className="w-9 h-9 rounded-full bg-bg-weak-50 flex items-center justify-center mx-auto mb-3">
+                  <Upload size={16} className="text-text-sub-600" strokeWidth={1.75} />
                 </div>
-                <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">Drop your CSV here</p>
-                <p className="text-xs text-slate-400 mt-1">or click to browse</p>
+                <p className="text-[13px] font-medium text-text-strong-950">Drop your CSV here</p>
+                <p className="text-[11px] text-text-soft-400 mt-1">or click to browse</p>
               </>
             )}
           </div>
 
-          {/* Result */}
           {result && (
             <div className={cn(
-              'rounded-xl px-4 py-3 text-sm',
+              'rounded-md px-3 py-2.5 text-[12.5px]',
               status === 'done'
-                ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400'
-                : 'bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400'
+                ? 'bg-success-lighter text-success-darker'
+                : 'bg-error-lighter text-error-darker'
             )}>
               {status === 'done' && (
-                <p className="font-medium">✓ {result.imported} customers imported successfully</p>
+                <p className="font-medium tabular">✓ {result.imported} customers imported successfully</p>
               )}
               {result.errors.length > 0 && (
-                <div className="mt-1 space-y-0.5">
+                <div className="mt-1.5 space-y-1">
                   {result.errors.slice(0, 5).map((e, i) => (
-                    <p key={i} className="text-xs opacity-80">• {e}</p>
+                    <p key={i} className="text-[11px] opacity-80">• {e}</p>
                   ))}
                   {result.errors.length > 5 && (
-                    <p className="text-xs opacity-60">...and {result.errors.length - 5} more errors</p>
+                    <p className="text-[11px] opacity-60">…and {result.errors.length - 5} more errors</p>
                   )}
                 </div>
               )}
@@ -581,8 +574,7 @@ function ImportCSVModal({ onClose }: { onClose: () => void }) {
           )}
         </div>
 
-        {/* Footer */}
-        <div className="flex justify-end gap-2 px-6 py-4 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex justify-end gap-2 px-5 py-3.5 border-t border-stroke-soft-200">
           <button onClick={onClose} className="btn-secondary">
             {status === 'done' ? 'Done' : 'Cancel'}
           </button>
@@ -593,8 +585,8 @@ function ImportCSVModal({ onClose }: { onClose: () => void }) {
           >
             {status === 'uploading' ? (
               <span className="flex items-center gap-2">
-                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                Importing...
+                <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                Importing…
               </span>
             ) : 'Import'}
           </button>
@@ -646,64 +638,63 @@ function EditCustomerModal({ customer, onClose }: { customer: Customer; onClose:
   }
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-full max-w-lg animate-slide-up">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800">
+    <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={onClose}>
+      <div className="bg-bg-white-0 rounded-xl shadow-medium border border-stroke-soft-200 w-full max-w-lg" onClick={e => e.stopPropagation()}>
+        <div className="flex items-center justify-between px-5 py-4 border-b border-stroke-soft-200">
           <div>
-            <h3 className="font-display font-bold text-slate-900 dark:text-white">Edit Customer</h3>
-            <p className="text-xs text-slate-400 mt-0.5">{customer.loan_account_number}</p>
+            <p className="section-title">Edit customer</p>
+            <p className="text-[11px] text-text-soft-400 font-mono mt-0.5">{customer.loan_account_number}</p>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
-            <X size={16} className="text-slate-400" />
+          <button onClick={onClose} className="p-1.5 rounded-md hover:bg-bg-weak-50 text-text-soft-400">
+            <X size={14} />
           </button>
         </div>
-        <div className="p-6 space-y-4">
-          {error && <p className="text-sm text-rose-500 bg-rose-50 dark:bg-rose-950/40 px-3 py-2 rounded-lg">{error}</p>}
+        <div className="p-5 space-y-4">
+          {error && (
+            <p className="text-[12px] text-error-darker bg-error-lighter px-3 py-2 rounded-md">{error}</p>
+          )}
           <div className="grid grid-cols-2 gap-3">
+            {[
+              { k: 'name',                label: 'Full name' },
+              { k: 'phone',               label: 'Phone' },
+              { k: 'outstanding_amount',  label: 'Outstanding (₹)', type: 'number' },
+              { k: 'emi_amount',          label: 'EMI amount (₹)',  type: 'number' },
+              { k: 'days_past_due',       label: 'Days past due',   type: 'number' },
+            ].map(f => (
+              <div key={f.k}>
+                <label className="text-[11.5px] font-medium text-text-strong-950 mb-1.5 block">{f.label}</label>
+                <input
+                  className="input text-[13px]"
+                  type={f.type || 'text'}
+                  value={(form as any)[f.k]}
+                  onChange={e => set(f.k, e.target.value)}
+                />
+              </div>
+            ))}
             <div>
-              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 block">Full Name</label>
-              <input className="input" value={form.name} onChange={e => set('name', e.target.value)} />
-            </div>
-            <div>
-              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 block">Phone</label>
-              <input className="input" value={form.phone} onChange={e => set('phone', e.target.value)} />
-            </div>
-            <div>
-              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 block">Outstanding (₹)</label>
-              <input className="input" type="number" value={form.outstanding_amount} onChange={e => set('outstanding_amount', e.target.value)} />
-            </div>
-            <div>
-              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 block">EMI Amount (₹)</label>
-              <input className="input" type="number" value={form.emi_amount} onChange={e => set('emi_amount', e.target.value)} />
-            </div>
-            <div>
-              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 block">Days Past Due</label>
-              <input className="input" type="number" value={form.days_past_due} onChange={e => set('days_past_due', e.target.value)} />
-            </div>
-            <div>
-              <label className="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 block">Language</label>
-              <select className="input" value={form.language_preference} onChange={e => set('language_preference', e.target.value)}>
+              <label className="text-[11.5px] font-medium text-text-strong-950 mb-1.5 block">Language</label>
+              <select className="input text-[13px]" value={form.language_preference} onChange={e => set('language_preference', e.target.value)}>
                 {['hindi','english','tamil','telugu','marathi','bengali','kannada','gujarati','hinglish'].map(l => (
                   <option key={l} value={l}>{l.charAt(0).toUpperCase() + l.slice(1)}</option>
                 ))}
               </select>
             </div>
-            <div className="col-span-2 flex items-center gap-4">
+            <div className="col-span-2 flex items-center gap-5 pt-1">
               <label className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" checked={form.consent_given} onChange={e => set('consent_given', e.target.checked)} className="rounded" />
-                <span className="text-sm text-slate-600 dark:text-slate-400">Consent given</span>
+                <input type="checkbox" checked={form.consent_given} onChange={e => set('consent_given', e.target.checked)} className="w-4 h-4 accent-primary-base" />
+                <span className="text-[12.5px] text-text-strong-950">Consent given</span>
               </label>
               <label className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" checked={form.is_dnc} onChange={e => set('is_dnc', e.target.checked)} className="rounded accent-rose-500" />
-                <span className="text-sm text-rose-500">DNC (Do Not Call)</span>
+                <input type="checkbox" checked={form.is_dnc} onChange={e => set('is_dnc', e.target.checked)} className="w-4 h-4 accent-error-base" />
+                <span className="text-[12.5px] text-error-darker">DNC (Do Not Call)</span>
               </label>
             </div>
           </div>
         </div>
-        <div className="flex justify-end gap-2 px-6 py-4 border-t border-slate-100 dark:border-slate-800">
+        <div className="flex justify-end gap-2 px-5 py-3.5 border-t border-stroke-soft-200">
           <button onClick={onClose} className="btn-secondary">Cancel</button>
-          <button onClick={handleSubmit} disabled={saving} className="btn-primary">
-            {saving ? 'Saving...' : 'Save Changes'}
+          <button onClick={handleSubmit} disabled={saving} className="btn-primary disabled:opacity-50">
+            {saving ? 'Saving…' : 'Save changes'}
           </button>
         </div>
       </div>

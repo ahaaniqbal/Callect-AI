@@ -132,14 +132,14 @@ export default function CompliancePage() {
               { label: 'Recording stored for 90 days minimum', status: 'pass', desc: 'S3 + encryption at rest' },
             ].map(item => (
               <div key={item.label} className="flex items-start gap-3 py-2.5 border-b last:border-0 border-slate-100 dark:border-slate-800">
-                <div className={cn('w-7 h-7 rounded-lg flex items-center justify-center shrink-0', item.status === 'pass' ? 'bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600' : 'bg-amber-100 dark:bg-amber-950/40 text-amber-600')}>
+                <div className={cn('w-7 h-7 rounded-md flex items-center justify-center shrink-0', item.status === 'pass' ? 'bg-success-lighter text-success-darker' : 'bg-warning-lighter text-warning-darker')}>
                   {item.status === 'pass' ? <ShieldCheck size={14} /> : <AlertTriangle size={14} />}
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-medium text-slate-900 dark:text-white">{item.label}</p>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{item.desc}</p>
                 </div>
-                <span className={cn('badge', item.status === 'pass' ? 'text-emerald-600 bg-emerald-50 dark:bg-emerald-950/40' : 'text-amber-600 bg-amber-50 dark:bg-amber-950/40')}>
+                <span className={cn('badge', item.status === 'pass' ? 'badge-success' : 'badge-warn')}>
                   {item.status === 'pass' ? 'OK' : 'Review'}
                 </span>
               </div>
