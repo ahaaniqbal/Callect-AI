@@ -73,70 +73,66 @@ export default function SupportPage() {
   if (submitted) {
     return (
       <div className="max-w-2xl mx-auto mt-16 text-center animate-slide-up">
-        <div className="w-16 h-16 bg-emerald-50 dark:bg-emerald-950/40 rounded-2xl flex items-center justify-center mx-auto mb-4">
-          <CheckCircle2 size={32} className="text-emerald-500" />
+        <div className="w-14 h-14 bg-success-lighter rounded-xl flex items-center justify-center mx-auto mb-5">
+          <CheckCircle2 size={28} className="text-success-darker" strokeWidth={1.75} />
         </div>
-        <h2 className="page-title mb-2">Ticket Submitted!</h2>
-        <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">
-          We've received your request and will respond within 4 business hours.
-          Check your email <strong>{form.email}</strong> for a confirmation.
+        <h2 className="page-title mb-2">Ticket submitted</h2>
+        <p className="text-text-sub-600 text-[13px] mb-6 leading-relaxed">
+          We&apos;ve received your request and will respond within 4 business hours.<br/>
+          Check your email <span className="font-medium text-text-strong-950">{form.email}</span> for a confirmation.
         </p>
         <button
           onClick={() => { setSubmitted(false); setForm({ name:'', email:'', bank:'', phone:'', issueType:'', subject:'', description:'', priority:'medium' }) }}
           className="btn-primary"
         >
-          Submit Another Ticket
+          Submit another ticket
         </button>
       </div>
     )
   }
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8">
+    <div className="max-w-6xl mx-auto space-y-7">
 
       {/* Header */}
       <div>
-        <h2 className="page-title">Support Center</h2>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">We're here to help — average response time 4 hours</p>
+        <span className="eyebrow">Help</span>
+        <h1 className="page-title mt-1.5">Support center</h1>
+        <p className="text-[13px] text-text-sub-600 mt-2">We&apos;re here to help — average response time 4 hours.</p>
       </div>
 
       {/* Support channels */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {[
-          { icon: Mail,           label: 'Email Support',    val: 'support@loanrecovery.ai',   color: 'brand',   note: 'Response in 4 hrs' },
-          { icon: Phone,          label: 'Phone Support',    val: '+91 98765 43210',            color: 'emerald', note: 'Mon–Sat, 9am–6pm' },
-          { icon: MessageSquare,  label: 'WhatsApp',         val: 'Chat with us',               color: 'amber',   note: 'Instant replies' },
-        ].map(({ icon: Icon, label, val, color, note }) => (
+          { icon: Mail,           label: 'Email support',  val: 'support@loanrecovery.ai',  note: 'Response in 4 hrs' },
+          { icon: Phone,          label: 'Phone support',  val: '+91 98765 43210',          note: 'Mon–Sat, 9am–6pm' },
+          { icon: MessageSquare,  label: 'WhatsApp',       val: 'Chat with us',             note: 'Instant replies' },
+        ].map(({ icon: Icon, label, val, note }) => (
           <div key={label} className="card p-4 flex items-center gap-3">
-            <div className={cn(
-              'w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0',
-              color === 'brand'   ? 'bg-brand-50 dark:bg-brand-950/40 text-brand-500'   :
-              color === 'emerald' ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-500' :
-                                    'bg-amber-50 dark:bg-amber-950/40 text-amber-500'
-            )}>
-              <Icon size={18} />
+            <div className="w-9 h-9 rounded-md bg-bg-weak-50 flex items-center justify-center shrink-0 text-text-sub-600">
+              <Icon size={15} strokeWidth={1.75} />
             </div>
-            <div>
-              <p className="text-xs text-slate-400 font-medium">{label}</p>
-              <p className="text-sm font-semibold text-slate-800 dark:text-white">{val}</p>
-              <p className="text-xs text-slate-400">{note}</p>
+            <div className="min-w-0">
+              <p className="text-[11px] text-text-soft-400 font-medium uppercase tracking-wider">{label}</p>
+              <p className="text-[13px] font-medium text-text-strong-950 mt-0.5 truncate">{val}</p>
+              <p className="text-[11px] text-text-soft-400 mt-0.5">{note}</p>
             </div>
           </div>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-3">
 
         {/* Contact Form */}
-        <div className="lg:col-span-3 card p-6 space-y-4">
-          <div className="flex items-center gap-2.5 mb-2">
-            <HeadphonesIcon size={18} className="text-brand-500" />
-            <h3 className="font-display font-bold text-slate-900 dark:text-white text-base">Submit a Ticket</h3>
+        <div className="lg:col-span-3 card p-5 space-y-4">
+          <div className="flex items-center gap-2 mb-1">
+            <HeadphonesIcon size={14} className="text-text-sub-600" strokeWidth={1.75} />
+            <p className="section-title">Submit a ticket</p>
           </div>
 
           {error && (
-            <div className="flex items-center gap-2 text-sm text-rose-600 bg-rose-50 dark:bg-rose-950/40 px-3 py-2.5 rounded-xl">
-              <AlertCircle size={15} /> {error}
+            <div className="flex items-center gap-2 text-[12.5px] text-error-darker bg-error-lighter px-3 py-2 rounded-md">
+              <AlertCircle size={13} /> {error}
             </div>
           )}
 
@@ -210,10 +206,10 @@ export default function SupportPage() {
           <div className="card p-5 space-y-3">
             <h4 className="font-semibold text-slate-800 dark:text-white text-sm">Response Times</h4>
             {[
-              { priority: 'Critical', time: '1 hour', icon: Zap,    color: 'text-rose-500' },
-              { priority: 'High',     time: '4 hours', icon: AlertCircle, color: 'text-amber-500' },
-              { priority: 'Medium',   time: '8 hours', icon: Clock,  color: 'text-brand-500' },
-              { priority: 'Low',      time: '24 hours', icon: Shield, color: 'text-emerald-500' },
+              { priority: 'Critical', time: '1 hour',   icon: Zap,         color: 'text-error-darker' },
+              { priority: 'High',     time: '4 hours',  icon: AlertCircle, color: 'text-warning-darker' },
+              { priority: 'Medium',   time: '8 hours',  icon: Clock,       color: 'text-text-sub-600' },
+              { priority: 'Low',      time: '24 hours', icon: Shield,      color: 'text-success-darker' },
             ].map(({ priority, time, icon: Icon, color }) => (
               <div key={priority} className="flex items-center justify-between py-1.5 border-b border-slate-50 dark:border-slate-800 last:border-0">
                 <div className="flex items-center gap-2">

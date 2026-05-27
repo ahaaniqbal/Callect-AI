@@ -135,7 +135,7 @@ export default function OnboardingPage() {
     }
     body = (
       <div>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">
+        <p className="text-[13px] text-text-sub-600 mb-4">
           Pick the languages your AI agents should call in. You can always add more later.
         </p>
         <div className="grid grid-cols-3 gap-3">
@@ -148,15 +148,15 @@ export default function OnboardingPage() {
                 onClick={() => toggle(l.code)}
                 className={cn(
                   'card p-4 text-left transition-all',
-                  on ? 'ring-2 ring-brand-500 border-brand-500' : 'hover:border-slate-300'
+                  on ? 'border-text-strong-950 bg-bg-weak-50' : 'hover:bg-bg-weak-50'
                 )}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xl">{l.flag}</span>
-                  {on && <Check size={14} className="text-brand-500" />}
+                  <span className="text-xl leading-none">{l.flag}</span>
+                  {on && <Check size={13} className="text-primary-base" strokeWidth={2.5} />}
                 </div>
-                <p className="font-semibold text-sm mt-2 text-slate-800 dark:text-white">{l.label}</p>
-                <p className="text-[10px] font-mono text-slate-400 mt-0.5">{l.code}</p>
+                <p className="text-[13px] font-medium mt-3 text-text-strong-950">{l.label}</p>
+                <p className="text-[10px] font-mono text-text-soft-400 mt-0.5">{l.code}</p>
               </button>
             )
           })}
@@ -166,7 +166,7 @@ export default function OnboardingPage() {
   } else if (step === 3) {
     body = (
       <div>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">
+        <p className="text-[13px] text-text-sub-600 mb-4">
           Choose the default AI agent voice. Each has a unique tone calibrated for collections.
         </p>
         <div className="grid grid-cols-3 gap-3">
@@ -179,14 +179,20 @@ export default function OnboardingPage() {
                 onClick={() => setAgent(a.id)}
                 className={cn(
                   'card p-4 text-left transition-all',
-                  on ? 'ring-2 ring-brand-500 border-brand-500' : 'hover:border-slate-300'
+                  on ? 'border-text-strong-950 bg-bg-weak-50' : 'hover:bg-bg-weak-50'
                 )}
               >
-                <div className={cn('w-12 h-12 rounded-full bg-gradient-to-br flex items-center justify-center text-white font-bold text-sm', a.color)}>
-                  {a.name[0]}
+                <div className="flex items-center justify-between">
+                  <div className={cn(
+                    'w-10 h-10 rounded-md flex items-center justify-center font-display text-[16px]',
+                    on ? 'bg-primary-base text-white' : 'bg-primary-lighter text-primary-darker'
+                  )}>
+                    {a.name[0]}
+                  </div>
+                  {on && <Check size={13} className="text-primary-base" strokeWidth={2.5} />}
                 </div>
-                <p className="font-semibold text-sm mt-3 text-slate-800 dark:text-white">{a.name}</p>
-                <p className="text-[11px] text-slate-400 mt-0.5">{a.tone} · {a.lang}</p>
+                <p className="text-[13px] font-medium mt-3 text-text-strong-950">{a.name}</p>
+                <p className="text-[11px] text-text-soft-400 mt-0.5">{a.tone} · {a.lang}</p>
               </button>
             )
           })}
@@ -195,41 +201,41 @@ export default function OnboardingPage() {
     )
   } else if (step === 4) {
     body = (
-      <div className="space-y-4">
+      <div className="space-y-3">
         <div className="card p-5">
-          <div className="flex items-center gap-3 mb-4">
-            <ShieldCheck size={18} className="text-emerald-500" />
-            <p className="font-semibold text-sm text-slate-800 dark:text-white">RBI compliance defaults</p>
+          <div className="flex items-center gap-2 mb-4">
+            <ShieldCheck size={14} className="text-text-sub-600" strokeWidth={1.75} />
+            <p className="text-[13px] font-medium text-text-strong-950">RBI compliance defaults</p>
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-1.5 block">Call window start</label>
+              <label className="text-[11px] font-medium text-text-strong-950 mb-1.5 block">Call window start</label>
               <input type="time" className="input" value={callStart} onChange={e => setCallStart(e.target.value)} />
             </div>
             <div>
-              <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-1.5 block">Call window end</label>
+              <label className="text-[11px] font-medium text-text-strong-950 mb-1.5 block">Call window end</label>
               <input type="time" className="input" value={callEnd} onChange={e => setCallEnd(e.target.value)} />
             </div>
           </div>
-          <p className="text-xs text-slate-500 mt-2">RBI mandates calls only between 8 AM and 7 PM IST.</p>
+          <p className="text-[11px] text-text-soft-400 mt-3">RBI mandates calls only between 8 AM and 7 PM IST.</p>
         </div>
 
         <div className="card p-5">
-          <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wide mb-2 block">Max calls per borrower per day</label>
-          <input type="range" min={1} max={3} value={maxCalls} onChange={e => setMaxCalls(parseInt(e.target.value))} className="w-full accent-brand-500" />
-          <div className="flex justify-between text-xs text-slate-400 mt-2">
+          <label className="text-[11px] font-medium text-text-strong-950 mb-3 block">Max calls per borrower per day</label>
+          <input type="range" min={1} max={3} value={maxCalls} onChange={e => setMaxCalls(parseInt(e.target.value))} className="w-full accent-primary-base" />
+          <div className="flex justify-between text-[11px] text-text-soft-400 mt-2 tabular">
             <span>1 call</span>
-            <span className="font-bold text-brand-500">{maxCalls} {maxCalls === 1 ? 'call' : 'calls'}/day</span>
+            <span className="font-semibold text-text-strong-950 tabular">{maxCalls} {maxCalls === 1 ? 'call' : 'calls'}/day</span>
             <span>3 calls (RBI max)</span>
           </div>
         </div>
 
-        <label className="card p-5 flex items-center justify-between cursor-pointer">
+        <label className="card p-5 flex items-center justify-between cursor-pointer hover:bg-bg-weak-50 transition-colors">
           <div>
-            <p className="font-semibold text-sm text-slate-800 dark:text-white">Require borrower consent</p>
-            <p className="text-xs text-slate-500 mt-0.5">Block calls to customers who haven&apos;t given digital consent.</p>
+            <p className="text-[13px] font-medium text-text-strong-950">Require borrower consent</p>
+            <p className="text-[11px] text-text-soft-400 mt-1">Block calls to customers who haven&apos;t given digital consent.</p>
           </div>
-          <input type="checkbox" checked={requireConsent} onChange={e => setRequireConsent(e.target.checked)} className="w-5 h-5 accent-brand-500" />
+          <input type="checkbox" checked={requireConsent} onChange={e => setRequireConsent(e.target.checked)} className="w-4 h-4 accent-primary-base" />
         </label>
       </div>
     )

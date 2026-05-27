@@ -75,11 +75,9 @@ export default function CompliancePage() {
     <div className="space-y-6 max-w-7xl mx-auto">
       {/* Header */}
       <div>
-        <h1 className="page-title flex items-center gap-2">
-          <ShieldCheck size={24} className="text-emerald-500" />
-          Compliance dashboard
-        </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        <span className="eyebrow">Governance</span>
+        <h1 className="page-title mt-1.5">Compliance dashboard</h1>
+        <p className="text-[13px] text-text-sub-600 mt-2 max-w-xl leading-relaxed">
           RBI-aligned monitoring: calling hours, DNC blocks, consent coverage, and prohibited phrase enforcement.
         </p>
       </div>
@@ -119,7 +117,7 @@ export default function CompliancePage() {
         <div className="card p-6 lg:col-span-2">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">RBI policy checklist</h2>
-            <Link href="/compliance/dnc" className="text-xs text-brand-500 hover:text-brand-600 font-medium flex items-center gap-1">
+            <Link href="/compliance/dnc" className="text-[12px] font-medium text-text-sub-600 hover:text-text-strong-950 inline-flex items-center gap-1">
               Manage DNC <ChevronRight size={12} />
             </Link>
           </div>
@@ -155,7 +153,7 @@ export default function CompliancePage() {
         <div className="flex items-center justify-between mb-4">
           <div>
             <h2 className="font-display text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <ListChecks size={16} className="text-rose-500" /> Prohibited phrases
+              <ListChecks size={14} className="text-text-sub-600" strokeWidth={1.75} /> Prohibited phrases
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               The AI agent will skip or rephrase any output matching these.
@@ -195,11 +193,11 @@ export default function CompliancePage() {
           {phrases.map(p => (
             <div key={p.phrase} className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
               <div className="flex items-center gap-2 min-w-0">
-                <ShieldAlert size={13} className={cn('shrink-0', p.severity === 'high' ? 'text-rose-500' : p.severity === 'medium' ? 'text-amber-500' : 'text-slate-400')} />
-                <code className="text-xs font-mono truncate text-slate-700 dark:text-slate-300">{p.phrase}</code>
-                <span className="text-[10px] uppercase tracking-wider text-slate-400">{p.language}</span>
+                <ShieldAlert size={12} strokeWidth={1.75} className={cn('shrink-0', p.severity === 'high' ? 'text-error-darker' : p.severity === 'medium' ? 'text-warning-darker' : 'text-text-soft-400')} />
+                <code className="text-[12px] font-mono truncate text-text-strong-950">{p.phrase}</code>
+                <span className="text-[10px] uppercase tracking-wider text-text-soft-400">{p.language}</span>
               </div>
-              <button onClick={() => removePhrase(p.phrase)} className="p-1 rounded hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-400 hover:text-rose-500">
+              <button onClick={() => removePhrase(p.phrase)} className="p-1 rounded-md text-text-soft-400 hover:bg-error-lighter hover:text-error-darker">
                 <X size={12} />
               </button>
             </div>

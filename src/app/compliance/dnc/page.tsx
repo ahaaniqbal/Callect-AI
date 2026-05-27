@@ -99,11 +99,9 @@ export default function DncPage() {
       </Link>
 
       <div>
-        <h1 className="page-title flex items-center gap-2">
-          <ShieldOff size={24} className="text-rose-500" />
-          Do Not Call list
-        </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+        <span className="eyebrow">Governance · DNC</span>
+        <h1 className="page-title mt-1.5">Do Not Call list</h1>
+        <p className="text-[13px] text-text-sub-600 mt-2 max-w-lg">
           Numbers on this list will never receive automated calls. Every block is audit-logged.
         </p>
       </div>
@@ -127,7 +125,7 @@ export default function DncPage() {
       {/* Bulk add */}
       <div className="card p-5">
         <div className="flex items-center gap-2 mb-3">
-          <Upload size={15} className="text-brand-500" />
+          <Upload size={15} className="text-text-sub-600" />
           <h2 className="font-display text-sm font-bold text-slate-900 dark:text-white">Bulk add numbers</h2>
         </div>
         <p className="text-xs text-slate-500 mb-3">Paste phone numbers separated by commas, spaces, or newlines.</p>
@@ -178,8 +176,8 @@ export default function DncPage() {
           <div className="divide-y divide-slate-100 dark:divide-slate-800">
             {dncList.map(d => (
               <div key={`${d.phone}-${d.addedAt}`} className="px-5 py-3 flex items-center gap-4">
-                <div className="w-9 h-9 rounded-lg bg-rose-50 dark:bg-rose-950/40 flex items-center justify-center">
-                  <ShieldOff size={14} className="text-rose-500" />
+                <div className="w-9 h-9 rounded-lg bg-error-lighter flex items-center justify-center">
+                  <ShieldOff size={14} className="text-error-darker" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
@@ -195,11 +193,11 @@ export default function DncPage() {
                   </p>
                 </div>
                 {d.customerId ? (
-                  <Link href={`/customers/${d.customerId}`} className="text-xs text-brand-500 hover:text-brand-600 font-medium">
+                  <Link href={`/customers/${d.customerId}`} className="text-xs text-text-sub-600 hover:text-text-strong-950 font-medium">
                     View customer
                   </Link>
                 ) : null}
-                <button onClick={() => removeEntry(d)} className="p-2 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 text-slate-400 hover:text-rose-500">
+                <button onClick={() => removeEntry(d)} className="p-2 rounded-lg hover:bg-error-lighter text-slate-400 hover:text-error-darker">
                   <Trash2 size={14} />
                 </button>
               </div>

@@ -15,11 +15,11 @@ const KIND_ICON: Record<NotificationKind, typeof Bell> = {
 }
 
 const KIND_COLOR: Record<NotificationKind, string> = {
-  call: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600',
-  payment: 'bg-amber-50 dark:bg-amber-950/40 text-amber-600',
-  compliance: 'bg-rose-50 dark:bg-rose-950/40 text-rose-600',
-  campaign: 'bg-cyan-50 dark:bg-cyan-950/40 text-cyan-600',
-  system: 'bg-slate-100 dark:bg-slate-800 text-slate-600',
+  call:       'bg-success-lighter text-success-darker',
+  payment:    'bg-warning-lighter text-warning-darker',
+  compliance: 'bg-error-lighter   text-error-darker',
+  campaign:   'bg-primary-lighter text-primary-darker',
+  system:     'bg-bg-weak-50      text-text-sub-600',
 }
 
 function timeAgo(dateStr: string): string {
@@ -40,14 +40,14 @@ export default function NotificationsPage() {
     <div className="max-w-3xl mx-auto space-y-6">
       <div className="flex items-start justify-between flex-wrap gap-3">
         <div>
-          <h1 className="page-title flex items-center gap-2">
-            <Bell size={24} className="text-brand-500" />
+          <span className="eyebrow">Activity</span>
+          <h1 className="page-title mt-1.5 flex items-center gap-3">
             Notifications
             {unreadCount > 0 && (
-              <span className="badge bg-rose-50 dark:bg-rose-950/40 text-rose-600">{unreadCount} unread</span>
+              <span className="badge badge-accent text-[11px]">{unreadCount} unread</span>
             )}
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">All updates across calls, payments, compliance, and campaigns.</p>
+          <p className="text-[13px] text-text-sub-600 mt-2 max-w-lg">All updates across calls, payments, compliance, and campaigns.</p>
         </div>
         <div className="flex items-center gap-2">
           {unreadCount > 0 && (
@@ -72,8 +72,8 @@ export default function NotificationsPage() {
             className={cn(
               'px-3 py-1.5 rounded-lg text-xs font-medium transition-colors capitalize',
               filter === f
-                ? 'bg-brand-500 text-white'
-                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                ? 'bg-primary-lighter text-primary-darker'
+                : 'text-text-sub-600 hover:bg-bg-weak-50 hover:text-text-strong-950'
             )}
           >
             {f}
@@ -99,8 +99,8 @@ export default function NotificationsPage() {
                 href={n.link || '#'}
                 onClick={() => markRead(n.id)}
                 className={cn(
-                  'flex items-start gap-3 px-5 py-4 border-b last:border-0 border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors',
-                  !n.read && 'bg-brand-50/40 dark:bg-brand-950/20'
+                  'flex items-start gap-3 px-5 py-3.5 border-b last:border-0 border-stroke-soft-200 hover:bg-bg-weak-50 transition-colors',
+                  !n.read && 'bg-primary-lighter/40'
                 )}
               >
                 <div className={cn('w-9 h-9 rounded-lg flex items-center justify-center shrink-0', KIND_COLOR[n.kind])}>
@@ -109,10 +109,10 @@ export default function NotificationsPage() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <p className="text-sm font-semibold text-slate-900 dark:text-white">{n.title}</p>
-                    {!n.read && <span className="w-2 h-2 rounded-full bg-brand-500" />}
+                    {!n.read && <span className="w-1.5 h-1.5 rounded-full bg-primary-base" />}
                   </div>
-                  {n.body && <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{n.body}</p>}
-                  <p className="text-[10px] text-slate-400 mt-1">{timeAgo(n.createdAt)} · <span className="capitalize">{n.kind}</span></p>
+                  {n.body && <p className="text-[12px] text-text-sub-600 mt-1 leading-relaxed">{n.body}</p>}
+                  <p className="text-[10.5px] text-text-soft-400 mt-1.5 tabular">{timeAgo(n.createdAt)} · <span className="capitalize">{n.kind}</span></p>
                 </div>
               </Link>
             )

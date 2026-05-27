@@ -48,19 +48,19 @@ export default function CustomersPage() {
   }
 
   const handleCall = async (c: Customer) => {
-  if (c.is_dnc) return showToast('Customer is on DNC list', 'error')
-  if (!c.consent_given) return showToast('Customer has not given consent', 'error')
-  setCalling(c.id)
-  try {
-    await triggerCall(c.id)
-    logAudit('call.triggered', { target: c.id, targetLabel: c.name, meta: { phone: c.phone, language: c.language_preference } })
-    showToast(`📞 Call initiated to ${c.name}`)
-  } catch (e) {
-    showError(e)
-  } finally {
-    setCalling(null)
+    if (c.is_dnc) return globalToast('DNC list', 'error', 'Customer cannot be called')
+    if (!c.consent_given) return globalToast('No consent', 'error', 'Customer has not given consent')
+    setCalling(c.id)
+    try {
+      await triggerCall(c.id)
+      logAudit('call.triggered', { target: c.id, targetLabel: c.name, meta: { phone: c.phone, language: c.language_preference } })
+      globalToast('Call initiated', 'success', `Calling ${c.name}…`)
+    } catch (e) {
+      showError(e)
+    } finally {
+      setCalling(null)
+    }
   }
-}
 
   const handleDelete = async (id: string, name: string) => {
     if (!confirm(`Delete ${name}?`)) return
@@ -68,7 +68,7 @@ export default function CustomersPage() {
       await deleteCustomer(id)
       logAudit('customer.deleted', { target: id, targetLabel: name })
       setCustomers(cs => cs.filter(c => c.id !== id))
-      showToast('Customer deleted')
+      globalToast('Customer deleted', 'success')
     } catch (e) {
       showError(e)
     }
@@ -96,66 +96,67 @@ export default function CustomersPage() {
     c.loan_account_number.toLowerCase().includes(search.toLowerCase())
   )
 
+  const RISK_BAND_TXT: Record<string, string> = {
+    critical: 'text-error-darker bg-error-lighter',
+    high:     'text-warning-darker bg-warning-lighter',
+    medium:   'text-text-sub-600 bg-bg-weak-50',
+    low:      'text-success-darker bg-success-lighter',
+  }
+
   return (
     <div className="max-w-7xl mx-auto space-y-5">
 
-      {/* Toast */}
-      {toast && (
-        <div className={cn(
-          'fixed top-5 right-5 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium animate-slide-up',
-          toast.type === 'success'
-            ? 'bg-emerald-500 text-white'
-            : 'bg-rose-500 text-white'
-        )}>
-          {toast.type === 'success' ? <Check size={15} /> : <X size={15} />}
-          {toast.msg}
-        </div>
-      )}
-
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-start justify-between flex-wrap gap-3">
         <div>
-          <h2 className="page-title">Customers</h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{customers.length} borrowers in system</p>
+          <span className="eyebrow">Borrowers</span>
+          <h1 className="page-title mt-1.5">Customers</h1>
+          <p className="text-[13px] text-text-sub-600 mt-2 tabular">
+            {customers.length} {customers.length === 1 ? 'borrower' : 'borrowers'} in system
+          </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
-  <Link href="/risk" className="btn-secondary flex items-center gap-2">
-    <Activity size={16} /> Risk view
-  </Link>
-  <button onClick={exportCsv} disabled={filtered.length === 0} className="btn-secondary flex items-center gap-2 disabled:opacity-50">
-    <Download size={16} /> Export CSV
-  </button>
-  <button onClick={() => setShowImport(true)} className="btn-secondary flex items-center gap-2">
-    <Upload size={16} /> Import CSV
-  </button>
-  <button onClick={() => setShowAdd(true)} className="btn-primary">
-    <Plus size={16} /> Add Customer
-  </button>
-</div>
+          <Link href="/risk" className="btn-secondary">
+            <Activity size={13} /> Risk view
+          </Link>
+          <button onClick={exportCsv} disabled={filtered.length === 0} className="btn-secondary disabled:opacity-50">
+            <Download size={13} /> Export
+          </button>
+          <button onClick={() => setShowImport(true)} className="btn-secondary">
+            <Upload size={13} /> Import
+          </button>
+          <button onClick={() => setShowAdd(true)} className="btn-primary">
+            <Plus size={13} /> Add customer
+          </button>
+        </div>
       </div>
 
       {/* Filters */}
-      <div className="flex items-center gap-3">
-        <div className="relative flex-1 max-w-sm">
-          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+      <div className="card p-2 flex flex-wrap items-center gap-2">
+        <div className="relative flex-1 min-w-[240px]">
+          <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-soft-400" />
           <input
-            className="input pl-9"
-            placeholder="Search by name, phone, loan..."
+            className="input pl-9 !h-9 text-[13px]"
+            placeholder="Search by name, phone, or loan account…"
             value={search}
             onChange={e => setSearch(e.target.value)}
           />
         </div>
-        <div className="flex items-center gap-1.5">
-          <Filter size={14} className="text-slate-400" />
-          <select
-            className="input w-auto py-2"
-            value={riskFilter}
-            onChange={e => setRiskFilter(e.target.value)}
-          >
-            {RISK_OPTIONS.map(r => (
-              <option key={r} value={r}>{r ? r.charAt(0).toUpperCase() + r.slice(1) : 'All Risk Levels'}</option>
-            ))}
-          </select>
+        <div className="flex items-center gap-1">
+          {RISK_OPTIONS.map(r => (
+            <button
+              key={r}
+              onClick={() => setRiskFilter(r)}
+              className={cn(
+                'px-2.5 py-1.5 rounded-md text-[12px] font-medium capitalize transition-colors',
+                riskFilter === r
+                  ? 'bg-primary-lighter text-primary-darker'
+                  : 'text-text-sub-600 hover:bg-bg-weak-50 hover:text-text-strong-950'
+              )}
+            >
+              {r || 'All'}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -164,108 +165,116 @@ export default function CustomersPage() {
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-slate-100 dark:border-slate-800">
-                {['Customer', 'Loan Account', 'Outstanding', 'DPD', 'Risk', 'Lang', 'Last Outcome', 'Actions'].map(h => (
-                  <th key={h} className="px-4 py-3 text-left text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+              <tr className="border-b border-stroke-soft-200 bg-bg-weak-50/40">
+                {['Borrower', 'Loan account', 'Outstanding', 'DPD', 'Risk', 'Lang', 'Last outcome', ''].map(h => (
+                  <th key={h} className="px-4 py-2.5 text-left text-[10.5px] font-medium text-text-soft-400 uppercase tracking-wider">
                     {h}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50 dark:divide-slate-800/60">
+            <tbody className="divide-y divide-stroke-soft-200">
               {loading ? (
                 Array.from({ length: 5 }).map((_, i) => (
                   <tr key={i}>
                     {Array.from({ length: 8 }).map((_, j) => (
                       <td key={j} className="px-4 py-3">
-                        <div className="h-4 bg-slate-100 dark:bg-slate-800 rounded animate-pulse" style={{ width: `${60 + Math.random() * 40}%` }} />
+                        <div className="h-3 bg-bg-weak-50 rounded animate-pulse" style={{ width: `${60 + Math.random() * 40}%` }} />
                       </td>
                     ))}
                   </tr>
                 ))
               ) : filtered.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-12 text-center text-slate-400">
-                    <AlertCircle size={28} className="mx-auto mb-2 opacity-30" />
-                    No customers found
+                  <td colSpan={8} className="px-4 py-14 text-center">
+                    <AlertCircle size={26} className="mx-auto mb-3 text-text-soft-400 opacity-50" />
+                    <p className="text-[13px] font-medium text-text-strong-950">No customers found</p>
+                    <p className="text-[11.5px] text-text-soft-400 mt-1">Adjust filters or import borrowers via CSV.</p>
                   </td>
                 </tr>
               ) : filtered.map(c => (
-                <tr key={c.id} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/30 transition-colors">
+                <tr key={c.id} className="hover:bg-bg-weak-50 transition-colors">
                   <td className="px-4 py-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-brand-50 dark:bg-brand-950/40 flex items-center justify-center text-xs font-bold text-brand-600 dark:text-brand-400">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 rounded-md bg-bg-weak-50 flex items-center justify-center text-[11px] font-semibold text-text-strong-950">
                         {c.name.split(' ').map(n => n[0]).join('').slice(0,2)}
                       </div>
-                      <div>
-                        <p className="text-sm font-semibold text-slate-800 dark:text-white">{c.name}</p>
-                        <p className="text-xs text-slate-400 font-mono">{c.phone}</p>
+                      <div className="min-w-0">
+                        <p className="text-[13px] font-medium text-text-strong-950 truncate">{c.name}</p>
+                        <p className="text-[11px] text-text-soft-400 font-mono truncate">{c.phone}</p>
                       </div>
                     </div>
                   </td>
                   <td className="px-4 py-3">
-                    <span className="text-xs font-mono text-slate-600 dark:text-slate-400">{c.loan_account_number}</span>
+                    <span className="text-[12px] font-mono text-text-sub-600">{c.loan_account_number}</span>
                   </td>
                   <td className="px-4 py-3">
-                    <span className="text-sm font-semibold text-slate-800 dark:text-white">{formatCurrency(c.outstanding_amount)}</span>
-                    <p className="text-xs text-slate-400">EMI: {formatCurrency(c.emi_amount)}</p>
+                    <p className="text-[13px] font-medium text-text-strong-950 tabular">{formatCurrency(c.outstanding_amount)}</p>
+                    <p className="text-[11px] text-text-soft-400 tabular">EMI {formatCurrency(c.emi_amount)}</p>
                   </td>
                   <td className="px-4 py-3">
-                    <span className={cn('text-sm font-bold', c.days_past_due >= 90 ? 'text-rose-600 dark:text-rose-400' : c.days_past_due >= 30 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-700 dark:text-slate-300')}>
+                    <span className={cn(
+                      'text-[13px] font-medium tabular',
+                      c.days_past_due >= 90 ? 'text-error-darker' :
+                      c.days_past_due >= 30 ? 'text-warning-darker' : 'text-text-strong-950'
+                    )}>
                       {c.days_past_due}d
                     </span>
                   </td>
                   <td className="px-4 py-3">
-                    <span className={cn('badge', riskColor(c.risk_level))}>
+                    <span className={cn('inline-flex items-center px-2 py-0.5 rounded-md text-[10.5px] uppercase tracking-wider font-medium', RISK_BAND_TXT[c.risk_level] || 'text-text-sub-600 bg-bg-weak-50')}>
                       {c.risk_level}
                     </span>
                   </td>
                   <td className="px-4 py-3">
-                    {/* <span className="text-sm">{LANG_FLAGS[c.language_preference] || '🌐'} {c.language_preference}</span> */}
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-400 uppercase tracking-wide">
-                      {c.language_preference?.slice(0, 2).toUpperCase()}
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-text-sub-600">
+                      {c.language_preference?.slice(0, 5)}
                     </span>
                   </td>
                   <td className="px-4 py-3">
-                    <span className="text-xs text-slate-500 dark:text-slate-400">
+                    <span className="text-[12px] text-text-sub-600 capitalize">
                       {c.last_call_outcome?.replace(/_/g, ' ') || '—'}
                     </span>
                   </td>
                   <td className="px-4 py-3">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-0.5 justify-end">
                       <button
                         onClick={() => handleCall(c)}
                         disabled={calling === c.id || c.is_dnc}
                         className={cn(
-                          'p-2 rounded-lg transition-all',
+                          'p-1.5 rounded-md transition-colors',
                           c.is_dnc
-                            ? 'opacity-30 cursor-not-allowed'
-                            : 'hover:bg-brand-50 dark:hover:bg-brand-950/40 text-brand-500 hover:text-brand-600'
+                            ? 'opacity-30 cursor-not-allowed text-text-soft-400'
+                            : 'text-text-sub-600 hover:bg-primary-lighter hover:text-primary-darker'
                         )}
-                        title={c.is_dnc ? 'DNC - Cannot call' : 'Trigger AI call'}
+                        title={c.is_dnc ? 'DNC — cannot call' : 'Trigger AI call'}
                       >
                         {calling === c.id
-                          ? <div className="w-4 h-4 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
-                          : <Phone size={15} />
-                        }
+                          ? <div className="w-3.5 h-3.5 border-2 border-current border-t-transparent rounded-full animate-spin" />
+                          : <Phone size={13} strokeWidth={1.75} />}
                       </button>
                       <button
                         onClick={() => setEditingCustomer(c)}
-                        className="p-2 rounded-lg hover:bg-amber-50 dark:hover:bg-amber-950/40 text-amber-400 hover:text-amber-600"
+                        className="p-1.5 rounded-md text-text-sub-600 hover:bg-bg-weak-50 hover:text-text-strong-950"
                         title="Edit customer"
-                        >
-                          <Pencil size={15} />
-                        </button>
+                      >
+                        <Pencil size={13} strokeWidth={1.75} />
+                      </button>
 
-                      <Link href={`/customers/${c.id}`} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
-                        <ChevronRight size={15} />
-                      </Link>
                       <button
                         onClick={() => handleDelete(c.id, c.name)}
-                        className="p-2 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-400 hover:text-rose-600"
+                        className="p-1.5 rounded-md text-text-sub-600 hover:bg-error-lighter hover:text-error-darker"
+                        title="Delete customer"
                       >
-                        <Trash2 size={15} />
+                        <Trash2 size={13} strokeWidth={1.75} />
                       </button>
+                      <Link
+                        href={`/customers/${c.id}`}
+                        className="p-1.5 rounded-md text-text-sub-600 hover:bg-bg-weak-50 hover:text-text-strong-950"
+                        title="Open detail"
+                      >
+                        <ChevronRight size={13} strokeWidth={1.75} />
+                      </Link>
                     </div>
                   </td>
                 </tr>
